@@ -1,0 +1,2311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>MedPrep · Block-K · Minor Subjects</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #f5fafd;
+            color: #15304c;
+            line-height: 1.5;
+            min-height: 100vh;
+            scroll-behavior: smooth;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .progress-sticky {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: #f5fafd;
+            padding-top: 5px;
+            margin-bottom: 25px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            flex: 1;
+        }
+
+        .main-header {
+            background: #0a2c48;
+            color: white;
+            width: 100%;
+            padding: 20px 0;
+            box-shadow: 0 12px 28px -10px rgba(10, 44, 72, 0.8);
+            margin-bottom: 20px;
+        }
+
+        .header-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .logo-wrapper {
+            background: white;
+            padding: 8px 28px;
+            border-radius: 80px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border: 2px solid #1ecbe1;
+            transition: transform 0.2s ease;
+        }
+
+        .logo-wrapper:hover {
+            transform: scale(1.02);
+        }
+
+        .logo-img {
+            height: 65px;
+            width: auto;
+            object-fit: contain;
+            mix-blend-mode: multiply;
+        }
+
+        .pill-nav {
+            display: flex;
+            gap: 8px;
+            background: rgba(255, 255, 255, 0.12);
+            padding: 6px 16px;
+            border-radius: 40px;
+            backdrop-filter: blur(4px);
+            border: 1px solid rgba(30, 203, 225, 0.5);
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .pill-nav span {
+            font-weight: 500;
+            font-size: 0.85rem;
+            color: white;
+            letter-spacing: 0.3px;
+        }
+
+        .pill-nav i {
+            color: #1ecbe1;
+            margin-right: 6px;
+        }
+
+        .score-panel {
+            background: white;
+            border-radius: 60px;
+            padding: 16px 25px;
+            margin-bottom: 25px;
+            box-shadow: 0 8px 18px -6px #b5d9f0;
+            border: 1px solid #cbe5f5;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .score-panel.hidden-panel {
+            display: none;
+        }
+
+        .score-title {
+            font-family: 'Outfit', sans-serif;
+            color: #0a2c48;
+            font-size: 1.2rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 600;
+        }
+
+        .score-value {
+            background: #0a2c48;
+            color: white;
+            padding: 6px 20px;
+            border-radius: 40px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            letter-spacing: 0.3px;
+        }
+
+        .progress-bar {
+            background: white;
+            border-radius: 40px;
+            padding: 12px 20px;
+            border: 1px solid #cbe5f5;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+        }
+
+        .progress-text {
+            font-weight: 600;
+            color: #0a2c48;
+            font-size: 0.9rem;
+        }
+
+        .progress-fill {
+            height: 10px;
+            background: #1ecbe1;
+            border-radius: 20px;
+            width: 0%;
+            transition: width 0.3s ease;
+        }
+
+        .progress-bg {
+            flex-grow: 1;
+            background: #e1f0fa;
+            border-radius: 20px;
+            height: 10px;
+            min-width: 100px;
+        }
+
+        .mcq-card {
+            background: white;
+            border-radius: 24px;
+            padding: 22px;
+            margin-bottom: 25px;
+            border: 1px solid #cde1f0;
+            box-shadow: 0 6px 14px -6px #aac9e2;
+            transition: all 0.2s ease;
+        }
+
+        .mcq-card:hover {
+            box-shadow: 0 10px 20px -8px #aac9e2;
+        }
+
+        .mcq-card.correct-ans {
+            border-left: 8px solid #10b981;
+            background: #f0fdf4;
+        }
+
+        .mcq-card.wrong-ans {
+            border-left: 8px solid #f44336;
+            background: #fff3f5;
+        }
+
+        .mcq-card.unanswered-ans {
+            border-left: 8px solid #ff9800;
+            background: #fff8e7;
+        }
+
+        .q-num {
+            font-weight: 700;
+            color: #0a2c48;
+            font-size: 1.1rem;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .question-text {
+            font-weight: 600;
+            font-size: 1rem;
+            margin-bottom: 18px;
+            color: #1a3a5a;
+            line-height: 1.6;
+        }
+
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin: 15px 0;
+        }
+
+        .option {
+            background: #f1f9ff;
+            padding: 12px 18px;
+            border-radius: 40px;
+            border: 1px solid #c3dcf2;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            font-size: 0.9rem;
+            width: 100%;
+        }
+
+        .option:hover {
+            background: #d7ecfd;
+            border-color: #1ecbe1;
+            transform: translateX(3px);
+        }
+
+        .option.selected {
+            background: #1ecbe1;
+            color: #0a2c48;
+            border-color: #0a2c48;
+            font-weight: 600;
+        }
+
+        .option.correct-option {
+            background: #10b981;
+            color: white;
+            border-color: #0e6e4a;
+            font-weight: 600;
+            pointer-events: none;
+        }
+
+        .option.wrong-option {
+            background: #f8d7da;
+            color: #721c24;
+            border-color: #f5c6cb;
+            pointer-events: none;
+        }
+
+        .explanation-box {
+            margin-top: 20px;
+            background: #f4f9ff;
+            padding: 16px 20px;
+            border-radius: 20px;
+            border-left: 5px solid #0a2c48;
+            display: none;
+            font-size: 0.9rem;
+        }
+
+        .explanation-box.show {
+            display: block;
+        }
+
+        .exp-title {
+            font-weight: 700;
+            color: #0a2c48;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .submit-wrapper {
+            display: flex;
+            justify-content: center;
+            margin: 30px 0 50px;
+        }
+
+        .primary-btn {
+            padding: 14px 36px;
+            border-radius: 60px;
+            font-weight: 700;
+            font-size: 1rem;
+            border: none;
+            cursor: pointer;
+            background: #0a2c48;
+            color: white;
+            transition: all 0.2s ease;
+            font-family: 'Inter', sans-serif;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .primary-btn:hover {
+            background: #1ecbe1;
+            color: #0a2c48;
+            transform: scale(1.02);
+        }
+
+        .primary-btn.disabled-btn,
+        .primary-btn:disabled {
+            background: #9aaebf;
+            color: #f0f4f8;
+            cursor: not-allowed;
+            transform: none;
+            pointer-events: none;
+        }
+
+        .main-footer {
+            background: #0a2c48;
+            color: #ffffffcc;
+            text-align: center;
+            padding: 24px 20px;
+            margin-top: 30px;
+            border-top: 1px solid #1ecbe1;
+            font-weight: 400;
+            letter-spacing: 0.3px;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .footer-content i {
+            color: #1ecbe1;
+            margin-right: 6px;
+        }
+
+        @media (max-width: 768px) {
+            .container { padding: 0 15px; }
+            .header-inner { padding: 0 15px; flex-direction: column; text-align: center; }
+            .logo-wrapper { padding: 6px 20px; }
+            .logo-img { height: 50px; }
+            .pill-nav { padding: 5px 12px; gap: 6px; }
+            .pill-nav span { font-size: 0.75rem; }
+            .score-panel { padding: 14px 18px; flex-direction: column; text-align: center; border-radius: 30px; }
+            .score-title { font-size: 1rem; justify-content: center; }
+            .score-value { font-size: 1rem; padding: 5px 16px; }
+            .options { gap: 10px; }
+            .option { padding: 10px 16px; font-size: 0.85rem; }
+            .question-text { font-size: 0.95rem; }
+            .mcq-card { padding: 18px; }
+            .primary-btn { padding: 12px 28px; font-size: 0.9rem; }
+            .progress-bar { flex-direction: column; text-align: center; }
+            .progress-bg { width: 100%; min-width: auto; }
+            .main-footer { padding: 20px 16px; font-size: 0.75rem; }
+        }
+
+        @media (max-width: 480px) {
+            .container { padding: 0 12px; }
+            .header-inner { padding: 0 12px; }
+            .logo-wrapper { padding: 5px 16px; }
+            .logo-img { height: 42px; }
+            .mcq-card { padding: 15px; border-radius: 20px; }
+            .question-text { font-size: 0.9rem; }
+            .option { padding: 8px 14px; font-size: 0.8rem; }
+            .explanation-box { padding: 12px 15px; font-size: 0.85rem; }
+            .score-value { font-size: 0.9rem; }
+        }
+    </style>
+</head>
+<body>
+
+<header class="main-header">
+    <div class="header-inner">
+        <div class="logo-wrapper">
+            <img src="Gemini_Generated_Image_n3wf4vn3wf4vn3wf.jpg" alt="MedPrep Logo" class="logo-img">
+        </div>
+        <div class="pill-nav">
+            <span><i class="fas fa-file-alt"></i>Block-K</span>
+            <span><i class="fas fa-child"></i>Minor Subjects</span>
+        </div>
+    </div>
+</header>
+
+<div class="container">
+    <div id="scorePanelContainer" class="score-panel hidden-panel"></div>
+
+    <div class="progress-sticky">
+        <div class="progress-bar">
+            <span class="progress-text" id="progressText">0/0 Answered</span>
+            <div class="progress-bg">
+                <div class="progress-fill" id="progressFill" style="width: 0%"></div>
+            </div>
+            <span class="progress-text" id="scorePreview"></span>
+        </div>
+    </div>
+
+    <div id="mcqContent">
+        
+		
+		
+		
+	<!-- QUESTION 1 (Pediatrics: Hereditary Hyperbilirubinemia - Crigler-Najjar) -->
+<div class="mcq-card" data-id="1" data-correct="2">
+    <div class="q-num"><i class="fas fa-question-circle" style="color:#1ecbe1;"></i> Q1</div>
+    <div class="question-text">A 5-day-old term newborn presents with severe jaundice. The baby was born at home and is now lethargic and feeding poorly. Total serum bilirubin is 28 mg/dL with a direct fraction of 1.2 mg/dL. The parents are consanguineous. Genetic testing reveals a mutation in the UGT1A1 gene resulting in complete absence of enzyme activity. Which of the following is the most likely diagnosis, and what is the appropriate immediate management?</div>
+    <div class="options">
+        <div class="option" data-opt="0">A. Gilbert syndrome; phototherapy and hydration</div>
+        <div class="option" data-opt="1">B. Breast milk jaundice; temporary cessation of breastfeeding</div>
+        <div class="option" data-opt="2">C. Crigler-Najjar syndrome type I; exchange transfusion and lifelong phototherapy</div>
+        <div class="option" data-opt="3">D. Crigler-Najjar syndrome type II; phenobarbital therapy</div>
+        <div class="option" data-opt="4">E. Biliary atresia; Kasai portoenterostomy</div>
+    </div>
+    <div class="explanation-box">
+        <div class="exp-title"><i class="fas fa-lightbulb"></i> Explanation</div>
+        Crigler-Najjar syndrome type I is an autosomal recessive disorder with complete absence of UDP-glucuronosyltransferase activity, leading to severe unconjugated hyperbilirubinemia that is unresponsive to phenobarbital. Treatment requires exchange transfusion for acute crises and lifelong phototherapy; liver transplantation is curative.
+    </div>
+</div>
+
+<!-- QUESTION 2 (Pediatrics: Hereditary Hyperbilirubinemia - Gilbert) -->
+<div class="mcq-card" data-id="2" data-correct="3">
+    <div class="q-num"><i class="fas fa-question-circle" style="color:#1ecbe1;"></i> Q2</div>
+    <div class="question-text">An 18-year-old male presents with intermittent, asymptomatic jaundice that worsens during fasting, illness, or stress. He has no history of abdominal pain, dark urine, or clay-colored stools. Physical examination is normal except for mild scleral icterus. Laboratory studies show total bilirubin 2.8 mg/dL with direct bilirubin 0.3 mg/dL, normal transaminases, alkaline phosphatase, and complete blood count. Which of the following is the most appropriate next step in management?</div>
+    <div class="options">
+        <div class="option" data-opt="0">A. Liver biopsy to assess for fibrosis</div>
+        <div class="option" data-opt="1">B. Ursodeoxycholic acid therapy to reduce bilirubin</div>
+        <div class="option" data-opt="2">C. Phenobarbital to induce UGT1A1 activity</div>
+        <div class="option" data-opt="3">D. Reassurance that this is a benign condition requiring no treatment</div>
+        <div class="option" data-opt="4">E. Genetic testing for all family members</div>
+    </div>
+    <div class="explanation-box">
+        <div class="exp-title"><i class="fas fa-lightbulb"></i> Explanation</div>
+        Gilbert syndrome is a benign, autosomal recessive condition caused by a promoter polymorphism in the UGT1A1 gene, resulting in reduced bilirubin conjugation. It presents with mild unconjugated hyperbilirubinemia exacerbated by fasting or stress and requires no treatment beyond reassurance.
+    </div>
+</div>
+
+<!-- QUESTION 3 (Pediatrics: Hereditary Hyperbilirubinemia - Dubin-Johnson) -->
+<div class="mcq-card" data-id="3" data-correct="4">
+    <div class="q-num"><i class="fas fa-question-circle" style="color:#1ecbe1;"></i> Q3</div>
+    <div class="question-text">A 25-year-old man presents with chronic, mild conjugated hyperbilirubinemia discovered on routine laboratory testing. He is asymptomatic with no history of liver disease. Total bilirubin is 3.5 mg/dL with direct bilirubin 2.8 mg/dL. Liver biopsy shows coarse, darkly pigmented granules in hepatocytes, predominantly in centrilobular regions. Which of the following is the most likely diagnosis, and what is the underlying defect?</div>
+    <div class="options">
+        <div class="option" data-opt="0">A. Gilbert syndrome; reduced UDP-glucuronosyltransferase activity</div>
+        <div class="option" data-opt="1">B. Crigler-Najjar syndrome type II; partial UGT1A1 deficiency</div>
+        <div class="option" data-opt="2">C. Rotor syndrome; impaired hepatocellular storage of bilirubin</div>
+        <div class="option" data-opt="3">D. Progressive familial intrahepatic cholestasis; defective bile salt export pump</div>
+        <div class="option" data-opt="4">E. Dubin-Johnson syndrome; defective canalicular multispecific organic anion transporter (cMOAT)</div>
+    </div>
+    <div class="explanation-box">
+        <div class="exp-title"><i class="fas fa-lightbulb"></i> Explanation</div>
+        Dubin-Johnson syndrome is an autosomal recessive disorder caused by mutations in ABCC2, encoding the canalicular multispecific organic anion transporter (cMOAT). It presents with chronic conjugated hyperbilirubinemia and a characteristic black liver on gross examination due to pigment accumulation.
+    </div>
+</div>
+
+<!-- QUESTION 4 (Pediatrics: Hereditary Hyperbilirubinemia - Rotor) -->
+<div class="mcq-card" data-id="4" data-correct="1">
+    <div class="q-num"><i class="fas fa-question-circle" style="color:#1ecbe1;"></i> Q4</div>
+    <div class="question-text">A 22-year-old woman presents with conjugated hyperbilirubinemia discovered during a routine health screening. She is completely asymptomatic. Total bilirubin is 4.2 mg/dL with direct bilirubin 3.1 mg/dL. Liver function tests are otherwise normal. Urinary coproporphyrin excretion shows total coproporphyrins elevated with over 80 percent being coproporphyrin I. Which of the following best distinguishes Rotor syndrome from Dubin-Johnson syndrome?</div>
+    <div class="options">
+        <div class="option" data-opt="0">A. Rotor syndrome has a black liver on biopsy; Dubin-Johnson has normal liver color</div>
+        <div class="option" data-opt="1">B. Rotor syndrome has normal liver histology and elevated urinary coproporphyrin I; Dubin-Johnson has black liver pigment</div>
+        <div class="option" data-opt="2">C. Rotor syndrome presents with severe pruritus; Dubin-Johnson is asymptomatic</div>
+        <div class="option" data-opt="3">D. Rotor syndrome requires treatment with phenobarbital; Dubin-Johnson requires no treatment</div>
+        <div class="option" data-opt="4">E. Rotor syndrome is X-linked; Dubin-Johnson is autosomal recessive</div>
+    </div>
+    <div class="explanation-box">
+        <div class="exp-title"><i class="fas fa-lightbulb"></i> Explanation</div>
+        Rotor syndrome is a benign, autosomal recessive disorder characterized by conjugated hyperbilirubinemia with normal liver histology and elevated urinary coproporphyrin I (greater than 80 percent). Unlike Dubin-Johnson syndrome, the liver does not have black pigmentation, and the prognosis is excellent without treatment.
+    </div>
+</div>
+
+<!-- QUESTION 5 (Pediatrics: Crigler-Najjar Type II) -->
+<div class="mcq-card" data-id="5" data-correct="2">
+    <div class="q-num"><i class="fas fa-question-circle" style="color:#1ecbe1;"></i> Q5</div>
+    <div class="question-text">A 6-year-old child presents with mild, persistent unconjugated hyperbilirubinemia since infancy. The child has normal growth and development with no neurological symptoms. Total bilirubin ranges between 6-12 mg/dL. Genetic testing shows a mutation in the UGT1A1 gene with partial enzyme activity remaining. Which of the following medications can effectively reduce bilirubin levels in this condition by inducing UGT1A1 expression?</div>
+    <div class="options">
+        <div class="option" data-opt="0">A. Ursodeoxycholic acid</div>
+        <div class="option" data-opt="1">B. N-acetylcysteine</div>
+        <div class="option" data-opt="2">C. Phenobarbital</div>
+        <div class="option" data-opt="3">D. Rifampin</div>
+        <div class="option" data-opt="4">E. Cholestyramine</div>
+    </div>
+    <div class="explanation-box">
+        <div class="exp-title"><i class="fas fa-lightbulb"></i> Explanation</div>
+        Crigler-Najjar syndrome type II has residual UGT1A1 enzyme activity and responds to phenobarbital, which induces UGT1A1 gene expression and reduces bilirubin levels. Type I has no residual activity and does not respond to phenobarbital.
+    </div>
+</div>
+
+<!-- QUESTION 6 (Pediatrics: Acute Hepatitis A - Clinical Presentation) -->
+<div class="mcq-card" data-id="6" data-correct="0">
+    <div class="q-num"><i class="fas fa-question-circle" style="color:#1ecbe1;"></i> Q6</div>
+    <div class="question-text">A 7-year-old child presents with a 1-week history of fever, nausea, vomiting, and right upper quadrant pain. The parents noticed dark urine and yellow discoloration of the eyes 2 days ago. The child has no significant past medical history and has not received the hepatitis A vaccine. Physical examination reveals jaundice and tender hepatomegaly. Which of the following is the most likely diagnosis and what is the expected clinical course?</div>
+    <div class="options">
+        <div class="option" data-opt="0">A. Acute hepatitis A; self-limited infection that resolves within weeks to months without chronic sequelae</div>
+        <div class="option" data-opt="1">B. Acute hepatitis B; progresses to chronic hepatitis in 90 percent of children</div>
+        <div class="option" data-opt="2">C. Acute hepatitis C; requires immediate antiviral therapy to prevent chronic infection</div>
+        <div class="option" data-opt="3">D. Autoimmune hepatitis; requires lifelong immunosuppression</div>
+        <div class="option" data-opt="4">E. Wilson disease; requires chelation therapy to prevent liver failure</div>
+    </div>
+    <div class="explanation-box">
+        <div class="exp-title"><i class="fas fa-lightbulb"></i> Explanation</div>
+        Acute hepatitis A is a self-limited enterically transmitted infection that causes acute hepatitis with spontaneous resolution within weeks to months. It does not progress to chronic hepatitis. Vaccination is highly effective for prevention, and treatment is supportive.
+    </div>
+</div>
+
+<!-- QUESTION 7 (Pediatrics: Hepatitis A - Transmission) -->
+<div class="mcq-card" data-id="7" data-correct="3">
+    <div class="q-num"><i class="fas fa-question-circle" style="color:#1ecbe1;"></i> Q7</div>
+    <div class="question-text">A 4-year-old child attending daycare is diagnosed with acute hepatitis A. The public health department is notified. Which of the following is the most common mode of transmission for hepatitis A virus, and what is the recommended post-exposure prophylaxis for close contacts?</div>
+    <div class="options">
+        <div class="option" data-opt="0">A. Bloodborne transmission; hepatitis B immune globulin (HBIG)</div>
+        <div class="option" data-opt="1">B. Sexual transmission; pre-exposure vaccination</div>
+        <div class="option" data-opt="2">C. Vertical transmission from mother to infant; hepatitis A vaccine at birth</div>
+        <div class="option" data-opt="3">D. Fecal-oral transmission; hepatitis A vaccine or immune globulin within 14 days of exposure</div>
+        <div class="option" data-opt="4">E. Respiratory droplets; strict isolation for 14 days</div>
+    </div>
+    <div class="explanation-box">
+        <div class="exp-title"><i class="fas fa-lightbulb"></i> Explanation</div>
+        Hepatitis A is transmitted via the fecal-oral route through close personal contact or ingestion of contaminated food or water. Post-exposure prophylaxis with hepatitis A vaccine or immune globulin is recommended within 14 days of exposure for unvaccinated close contacts.
+    </div>
+</div>
+
+<!-- QUESTION 8 (Pediatrics: Lactase Deficiency - Primary) -->
+<div class="mcq-card" data-id="8" data-correct="4">
+    <div class="q-num"><i class="fas fa-question-circle" style="color:#1ecbe1;"></i> Q8</div>
+    <div class="question-text">A 10-year-old child of Asian descent presents with recurrent abdominal bloating, cramping, and watery diarrhea after drinking milk or eating ice cream. Symptoms typically begin 30 minutes to 2 hours after dairy consumption and resolve spontaneously. The child has normal growth and development. Which of the following is the most appropriate diagnostic test to confirm the suspected diagnosis?</div>
+    <div class="options">
+        <div class="option" data-opt="0">A. Small bowel biopsy for disaccharidase assay</div>
+        <div class="option" data-opt="1">B. Stool reducing substances test</div>
+        <div class="option" data-opt="2">C. Serum lactose level measurement</div>
+        <div class="option" data-opt="3">D. Anti-tissue transglutaminase antibodies</div>
+        <div class="option" data-opt="4">E. Hydrogen breath test after lactose load</div>
+    </div>
+    <div class="explanation-box">
+        <div class="exp-title"><i class="fas fa-lightbulb"></i> Explanation</div>
+        Primary lactase deficiency (adult-type hypolactasia) is common in certain ethnic populations. The hydrogen breath test after oral lactose load is non-invasive and diagnostic, showing elevated exhaled hydrogen due to bacterial fermentation of unabsorbed lactose.
+    </div>
+</div>
+
+<!-- QUESTION 9 (Pediatrics: Congenital Lactase Deficiency) -->
+<div class="mcq-card" data-id="9" data-correct="1">
+    <div class="q-num"><i class="fas fa-question-circle" style="color:#1ecbe1;"></i> Q9</div>
+    <div class="question-text">A newborn infant develops profuse, watery, frothy diarrhea within hours of the first breastfeeding. The infant becomes severely dehydrated with metabolic acidosis. Stool pH is acidic and reducing substances are positive. Which of the following is the most likely diagnosis, and what is the appropriate dietary management?</div>
+    <div class="options">
+        <div class="option" data-opt="0">A. Cow's milk protein allergy; hydrolyzed formula</div>
+        <div class="option" data-opt="1">B. Congenital lactase deficiency; lactose-free formula</div>
+        <div class="option" data-opt="2">C. Glucose-galactose malabsorption; fructose-based formula</div>
+        <div class="option" data-opt="3">D. Sucrase-isomaltase deficiency; sucrose-free diet</div>
+        <div class="option" data-opt="4">E. Biliary atresia; medium-chain triglyceride formula</div>
+    </div>
+    <div class="explanation-box">
+        <div class="exp-title"><i class="fas fa-lightbulb"></i> Explanation</div>
+        Congenital lactase deficiency is a rare autosomal recessive disorder presenting with severe diarrhea immediately after birth when lactose-containing milk is introduced. Treatment is a lactose-free formula, which rapidly resolves symptoms. It is not the same as the common adult-type lactase deficiency.
+    </div>
+</div>
+
+<!-- QUESTION 10 (Pediatrics: Infectious Diarrhea - Rotavirus) -->
+<div class="mcq-card" data-id="10" data-correct="2">
+    <div class="q-num"><i class="fas fa-question-circle" style="color:#1ecbe1;"></i> Q10</div>
+    <div class="question-text">A 9-month-old infant presents with acute-onset, watery diarrhea, vomiting, and fever. The infant has had 8-10 watery stools per day for 2 days. The mother reports that the infant is lethargic and has a dry mouth with decreased urine output. Which of the following is the most common viral cause of severe gastroenteritis in young children worldwide, and what is the most effective preventive measure?</div>
+    <div class="options">
+        <div class="option" data-opt="0">A. Norovirus; strict hand hygiene</div>
+        <div class="option" data-opt="1">B. Adenovirus serotype 40/41; rotavirus vaccine</div>
+        <div class="option" data-opt="2">C. Rotavirus; rotavirus vaccination</div>
+        <div class="option" data-opt="3">D. Astrovirus; breastfeeding exclusively</div>
+        <div class="option" data-opt="4">E. Sapovirus; antibiotic prophylaxis</div>
+    </div>
+    <div class="explanation-box">
+        <div class="exp-title"><i class="fas fa-lightbulb"></i> Explanation</div>
+        Rotavirus is the most common cause of severe gastroenteritis in young children worldwide. Rotavirus vaccines (RV1 or RV5) are highly effective in preventing severe disease and are routinely administered to infants at 2 and 4 months of age.
+    </div>
+</div>
+
+<!-- QUESTION 11 (Pediatrics: Infectious Diarrhea - Bacterial) -->
+<div class="mcq-card" data-id="11" data-correct="3">
+    <div class="q-num"><i class="fas fa-question-circle" style="color:#1ecbe1;"></i> Q11</div>
+    <div class="question-text">A 6-year-old child presents with acute bloody diarrhea, abdominal cramps, and fever. The child attended a family picnic where undercooked hamburgers were served 3 days ago. Stool culture grows Escherichia coli O157:H7. Which of the following is the most serious complication of this infection, and what is the recommended management?</div>
+    <div class="options">
+        <div class="option" data-opt="0">A. Chronic diarrhea; oral vancomycin for 14 days</div>
+        <div class="option" data-opt="1">B. Intestinal obstruction; surgical consultation</div>
+        <div class="option" data-opt="2">C. Reactive arthritis; NSAIDs for symptom control</div>
+        <div class="option" data-opt="3">D. Hemolytic uremic syndrome; supportive care and avoidance of antibiotics</div>
+        <div class="option" data-opt="4">E. Toxic megacolon; intravenous corticosteroids</div>
+    </div>
+    <div class="explanation-box">
+        <div class="exp-title"><i class="fas fa-lightbulb"></i> Explanation</div>
+        E. coli O157:H7 produces Shiga toxin, which can cause hemolytic uremic syndrome (HUS), characterized by microangiopathic hemolytic anemia, thrombocytopenia, and renal failure. Antibiotics are generally avoided as they may increase toxin release and the risk of HUS. Supportive care is the mainstay of treatment.
+    </div>
+</div>
+
+<!-- QUESTION 12 (Pediatrics: Infectious Diarrhea - Shigella) -->
+<div class="mcq-card" data-id="12" data-correct="4">
+    <div class="q-num"><i class="fas fa-question-circle" style="color:#1ecbe1;"></i> Q12</div>
+    <div class="question-text">A 4-year-old child presents with high fever, severe abdominal cramps, and frequent, small-volume bloody stools (10-12 per day). The child appears toxic and has signs of dehydration. Stool microscopy shows numerous neutrophils and red blood cells. Which of the following is the most appropriate empiric antibiotic therapy for suspected shigellosis in a child with severe disease?</div>
+    <div class="options">
+        <div class="option" data-opt="0">A. Oral metronidazole for 7 days</div>
+        <div class="option" data-opt="1">B. Oral vancomycin for 10 days</div>
+        <div class="option" data-opt="2">C. Intravenous ceftriaxone for 14 days</div>
+        <div class="option" data-opt="3">D. Oral amoxicillin for 5 days</div>
+        <div class="option" data-opt="4">E. Oral azithromycin or intravenous ceftriaxone for 3-5 days</div>
+    </div>
+    <div class="explanation-box">
+        <div class="exp-title"><i class="fas fa-lightbulb"></i> Explanation</div>
+        Severe shigellosis requires antibiotic therapy to shorten the duration of symptoms and prevent complications. Azithromycin is first-line due to increasing fluoroquinolone resistance. Intravenous ceftriaxone is used for severely ill children or those unable to tolerate oral medications.
+    </div>
+</div>
+
+<!-- QUESTION 13 (Pediatrics: Infectious Diarrhea - Giardia) -->
+<div class="mcq-card" data-id="13" data-correct="0">
+    <div class="q-num"><i class="fas fa-question-circle" style="color:#1ecbe1;"></i> Q13</div>
+    <div class="question-text">A 5-year-old child presents with chronic, foul-smelling, watery diarrhea, abdominal bloating, and weight loss over the past 3 weeks. The child attends daycare and recently returned from a camping trip where untreated stream water was consumed. Stool microscopy shows motile trophozoites with a pear-shaped appearance and two nuclei. Which of the following is the most appropriate treatment?</div>
+    <div class="options">
+        <div class="option" data-opt="0">A. Metronidazole or tinidazole for 5-7 days</div>
+        <div class="option" data-opt="1">B. Albendazole for 3 days</div>
+        <div class="option" data-opt="2">C. Nitazoxanide for 14 days</div>
+        <div class="option" data-opt="3">D. Ivermectin single dose</div>
+        <div class="option" data-opt="4">E. Praziquantel for 1 day</div>
+    </div>
+    <div class="explanation-box">
+        <div class="exp-title"><i class="fas fa-lightbulb"></i> Explanation</div>
+        Giardia lamblia is a common cause of waterborne diarrheal illness in children. Metronidazole or tinidazole is first-line therapy. Nitazoxanide is an alternative. Good hydration and hand hygiene are essential to prevent spread.
+    </div>
+</div>
+
+<!-- QUESTION 14 (Pediatrics: Celiac Disease - Presentation) -->
+<div class="mcq-card" data-id="14" data-correct="1">
+    <div class="q-num"><i class="fas fa-question-circle" style="color:#1ecbe1;"></i> Q14</div>
+    <div class="question-text">A 2-year-old child presents with chronic diarrhea, abdominal distension, poor weight gain, and irritability. The parents report that the child's stools are pale, foul-smelling, and float in the toilet. Physical examination reveals a protuberant abdomen and decreased subcutaneous fat. Which of the following is the most appropriate initial screening test for the suspected diagnosis?</div>
+    <div class="options">
+        <div class="option" data-opt="0">A. Stool culture and ova/parasite examination</div>
+        <div class="option" data-opt="1">B. Anti-tissue transglutaminase (anti-tTG) IgA antibodies</div>
+        <div class="option" data-opt="2">C. Small bowel biopsy</div>
+        <div class="option" data-opt="3">D. Hydrogen breath test for lactose intolerance</div>
+        <div class="option" data-opt="4">E. Sweat chloride test for cystic fibrosis</div>
+    </div>
+    <div class="explanation-box">
+        <div class="exp-title"><i class="fas fa-lightbulb"></i> Explanation</div>
+        Celiac disease is an immune-mediated enteropathy triggered by gluten. The recommended initial screening test is anti-tissue transglutaminase IgA antibodies with concurrent total IgA levels to rule out IgA deficiency. Duodenal biopsy is required for confirmation before starting a gluten-free diet.
+    </div>
+</div>
+
+<!-- QUESTION 15 (Pediatrics: Celiac Disease - Diagnosis) -->
+<div class="mcq-card" data-id="15" data-correct="2">
+    <div class="q-num"><i class="fas fa-question-circle" style="color:#1ecbe1;"></i> Q15</div>
+    <div class="question-text">A 4-year-old child has strongly positive anti-tissue transglutaminase antibodies (anti-tTG IgA >100 U/mL) with normal total IgA levels. According to ESPGHAN guidelines, which of the following findings allows a diagnosis of celiac disease without requiring a small bowel biopsy?</div>
+    class="options">
+        <div class="option" data-opt="0">A. Presence of HLA-DQ2 or HLA-DQ8 haplotype</div>
+        <div class="option" data-opt="1">B. Positive anti-endomysial antibodies (EMA)</div>
+        <div class="option" data-opt="2">C. Anti-tTG >10 times upper limit of normal plus positive EMA on a second blood sample</div>
+        <div class="option" data-opt="3">D. Clinical improvement on a gluten-free diet</div>
+        <div class="option" data-opt="4">E. Family history of celiac disease in a first-degree relative</div>
+    </div>
+    <div class="explanation-box">
+        <div class="exp-title"><i class="fas fa-lightbulb"></i> Explanation</div>
+        According to ESPGHAN guidelines, a no-biopsy approach is acceptable in symptomatic children with anti-tTG >10 times the upper limit of normal and positive EMA on a second blood sample. This avoids the need for endoscopy in select high-probability cases.
+    </div>
+
+
+<!-- QUESTION 16 (Pediatrics: Celiac Disease - Histology) -->
+<div class="mcq-card" data-id="16" data-correct="3">
+    <div class="q-num"><i class="fas fa-question-circle" style="color:#1ecbe1;"></i> Q16</div>
+    <div class="question-text">A 6-year-old child with suspected celiac disease undergoes upper endoscopy with duodenal biopsies. Histopathology shows partial villous blunting, crypt hyperplasia, and increased intraepithelial lymphocytes (greater than 25 per 100 enterocytes). According to the Marsh classification, which stage of histologic injury does this represent?</div>
+    <div class="options">
+        <div class="option" data-opt="0">A. Marsh 0 (normal mucosa)</div>
+        <div class="option" data-opt="1">B. Marsh 1 (increased intraepithelial lymphocytes only)</div>
+        <div class="option" data-opt="2">C. Marsh 2 (crypt hyperplasia with normal villi)</div>
+        <div class="option" data-opt="3">D. Marsh 3a (partial villous atrophy with crypt hyperplasia)</div>
+        <div class="option" data-opt="4">E. Marsh 3c (total villous atrophy)</div>
+    </div>
+    <div class="explanation-box">
+        <div class="exp-title"><i class="fas fa-lightbulb"></i> Explanation</div>
+        The Marsh classification describes the spectrum of histologic changes in celiac disease. Marsh 3a shows partial villous atrophy (villous-to-crypt ratio less than 3:1 but villi still present). Marsh 3b is subtotal atrophy, and Marsh 3c is total villous atrophy.
+    </div>
+</div>
+
+<!-- QUESTION 17 (Pediatrics: Celiac Disease - Treatment) -->
+<div class="mcq-card" data-id="17" data-correct="0">
+    <div class="q-num"><i class="fas fa-question-circle" style="color:#1ecbe1;"></i> Q17</div>
+    <div class="question-text">A 5-year-old child is diagnosed with celiac disease after confirmatory duodenal biopsies. The parents ask about dietary management. Which of the following statements regarding a gluten-free diet is most accurate?</div>
+    <div class="options">
+        <div class="option" data-opt="0">A. Lifelong strict avoidance of wheat, barley, and rye is required; oats may be allowed if certified gluten-free</div>
+        <div class="option" data-opt="1">B. A gluten-free diet is only necessary for 2 years, after which gluten can be slowly reintroduced</div>
+        <div class="option" data-opt="2">C. Small amounts of gluten are safe as long as the child remains asymptomatic</div>
+        <div class="option" data-opt="3">D. Rice and corn are not allowed on a gluten-free diet</div>
+        <div class="option" data-opt="4">E. A gluten-free diet is optional if the child takes daily enzyme supplements</div>
+    </div>
+    <div class="explanation-box">
+        <div class="exp-title"><i class="fas fa-lightbulb"></i> Explanation</div>
+        The only treatment for celiac disease is lifelong strict adherence to a gluten-free diet, avoiding all foods containing wheat, barley, and rye. Oats are often allowed but must be certified gluten-free due to cross-contamination concerns. Even asymptomatic gluten ingestion causes ongoing intestinal damage.
+    </div>
+</div>
+
+<!-- QUESTION 18 (Pediatrics: Celiac Disease - Complications) -->
+<div class="mcq-card" data-id="18" data-correct="4">
+    <div class="q-num"><i class="fas fa-question-circle" style="color:#1ecbe1;"></i> Q18</div>
+    <div class="question-text">A 12-year-old child with known celiac disease has poor adherence to the gluten-free diet and presents with persistent diarrhea, weight loss, and fatigue. Laboratory studies show iron deficiency anemia and low vitamin D levels. Which of the following is the most concerning long-term complication of untreated or poorly controlled celiac disease?</div>
+    <div class="options">
+        <div class="option" data-opt="0">A. Lactose intolerance</div>
+        <div class="option" data-opt="1">B. Osteoporosis due to vitamin D and calcium malabsorption</div>
+        <div class="option" data-opt="2">C. Microscopic colitis</div>
+        <div class="option" data-opt="3">D. Autoimmune thyroiditis</div>
+        <div class="option" data-opt="4">E. Enteropathy-associated T-cell lymphoma (EATL)</div>
+    </div>
+    <div class="explanation-box">
+        <div class="exp-title"><i class="fas fa-lightbulb"></i> Explanation</div>
+        Long-term untreated celiac disease increases the risk of enteropathy-associated T-cell lymphoma (EATL), a rare but aggressive intestinal lymphoma. Strict lifelong adherence to a gluten-free diet significantly reduces this risk. Other complications include osteoporosis, infertility, and micronutrient deficiencies.
+    </div>
+</div>
+
+<!-- QUESTION 19 (Pediatrics: Celiac Disease - Associated Conditions) -->
+<div class="mcq-card" data-id="19" data-correct="2">
+    <div class="q-num"><i class="fas fa-question-circle" style="color:#1ecbe1;"></i> Q19</div>
+    <div class="question-text">A 7-year-old child is diagnosed with celiac disease. The parents have no other children with known medical conditions. Which of the following autoimmune conditions is most commonly associated with celiac disease and should be screened for at diagnosis?</div>
+    <div class="options">
+        <div class="option" data-opt="0">A. Systemic lupus erythematosus</div>
+        <div class="option" data-opt="1">B. Rheumatoid arthritis</div>
+        <div class="option" data-opt="2">C. Autoimmune thyroiditis (Hashimoto thyroiditis)</div>
+        <div class="option" data-opt="3">D. Type 2 diabetes mellitus</div>
+        <div class="option" data-opt="4">E. Multiple sclerosis</div>
+    </div>
+    <div class="explanation-box">
+        <div class="exp-title"><i class="fas fa-lightbulb"></i> Explanation</div>
+        Autoimmune thyroiditis is the most common autoimmune condition associated with celiac disease, affecting approximately 10-20 percent of patients. Other associated conditions include type 1 diabetes, IgA deficiency, dermatitis herpetiformis, and autoimmune hepatitis.
+    </div>
+</div>
+
+<!-- QUESTION 20 (Pediatrics: Acute Hepatitis A - Fulminant) -->
+<div class="mcq-card" data-id="20" data-correct="3">
+    <div class="q-num"><i class="fas fa-question-circle" style="color:#1ecbe1;"></i> Q20</div>
+    <div class="question-text">A 10-year-old previously healthy child presents with acute hepatitis A infection. The parents ask about the risk of fulminant liver failure. Which of the following factors is associated with an increased risk of severe or fulminant hepatitis A in children?</div>
+    <div class="options">
+        <div class="option" data-opt="0">A. Age less than 2 years</div>
+        <div class="option" data-opt="1">B. Female sex</div>
+        <div class="option" data-opt="2">C. Prior hepatitis B infection</div>
+        <div class="option" data-opt="3">D. Underlying chronic liver disease</div>
+        <div class="option" data-opt="4">E. Malnutrition</div>
+    </div>
+    <div class="explanation-box">
+        <div class="exp-title"><i class="fas fa-lightbulb"></i> Explanation</div>
+        While most cases of acute hepatitis A are self-limited, children with underlying chronic liver disease (e.g., chronic hepatitis B or C, autoimmune hepatitis, Wilson disease) are at increased risk for fulminant liver failure and should be prioritized for vaccination.
+    </div>
+</div>
+
+<!-- QUESTION 21 (Pediatrics: Infectious Diarrhea - Dehydration Management) -->
+<div class="mcq-card" data-id="21" data-correct="4">
+    <div class="q-num"><i class="fas fa-question-circle" style="color:#1ecbe1;"></i> Q21</div>
+    <div class="question-text">An 18-month-old child presents with acute watery diarrhea and vomiting for 24 hours. The child is lethargic, has sunken eyes, dry mucous membranes, and decreased urine output. Capillary refill is 3 seconds. Which of the following is the most appropriate initial rehydration strategy for this child with moderate dehydration?</div>
+    <div class="options">
+        <div class="option" data-opt="0">A. Intravenous 0.9% normal saline bolus of 20 mL/kg</div>
+        <div class="option" data-opt="1">B. Clear fluids (water, juice, soda) as tolerated</div>
+        <div class="option" data-opt="2">C. Intravenous dextrose 5% with 0.45% normal saline</div>
+        <div class="option" data-opt="3">D. Oral rehydration solution (ORS) 50 mL/kg over 4 hours</div>
+        <div class="option" data-opt="4">E. Oral rehydration solution (ORS) 75 mL/kg over 4 hours via frequent small sips</div>
+    </div>
+    <div class="explanation-box">
+        <div class="exp-title"><i class="fas fa-lightbulb"></i> Explanation</div>
+        For moderate dehydration (5-10 percent loss), WHO/UNICEF guidelines recommend 75 mL/kg of ORS given over 4 hours via frequent small sips. IV fluids are reserved for severe dehydration or if the child cannot tolerate oral intake.
+    </div>
+</div>
+
+<!-- QUESTION 22 (Pediatrics: Infectious Diarrhea - Zinc Supplementation) -->
+<div class="mcq-card" data-id="22" data-correct="0">
+    <div class="q-num"><i class="fas fa-question-circle" style="color:#1ecbe1;"></i> Q22</div>
+    <div class="question-text">A 2-year-old child in a developing country presents with acute watery diarrhea. The WHO recommends routine zinc supplementation in addition to ORS for children with acute diarrhea. Which of the following is the primary benefit of zinc supplementation in this setting?</div>
+    <div class="options">
+        <div class="option" data-opt="0">A. Reduces the duration and severity of diarrhea</div>
+        <div class="option" data-opt="1">B. Prevents the development of post-diarrheal lactose intolerance</div>
+        <div class="option" data-opt="2">C. Eliminates the need for antibiotic therapy</div>
+        <div class="option" data-opt="3">D. Prevents secondary bacterial infection</div>
+        <div class="option" data-opt="4">E. Increases appetite during the recovery phase</div>
+    </div>
+    <div class="explanation-box">
+        <div class="exp-title"><i class="fas fa-lightbulb"></i> Explanation</div>
+        WHO recommends zinc supplementation (10-20 mg daily for 10-14 days) for children with acute diarrhea. Zinc reduces the duration and severity of diarrhea, decreases stool output, and reduces the risk of recurrent diarrhea in the following months.
+    </div>
+</div>
+
+<!-- QUESTION 23 (Pediatrics: Infectious Diarrhea - Persistent Diarrhea) -->
+<div class="mcq-card" data-id="23" data-correct="1">
+    <div class="q-num"><i class="fas fa-question-circle" style="color:#1ecbe1;"></i> Q23</div>
+    <div class="question-text">A 9-month-old infant has had diarrhea for 15 days. The stools are watery, non-bloody, and occur 5-6 times daily. The infant has lost 7 percent of body weight. Which of the following is the most common cause of persistent diarrhea (duration greater than 14 days) in a previously healthy immunocompetent child in a developing country?</div>
+    <div class="options">
+        <div class="option" data-opt="0">A. Rotavirus infection</div>
+        <div class="option" data-opt="1">B. Post-enteritis syndrome with secondary lactase deficiency</div>
+        <div class="option" data-opt="2">C. Giardia lamblia infection</div>
+        <div class="option" data-opt="3">D. Celiac disease with recent gluten introduction</div>
+        <div class="option" data-opt="4">E. Crohn disease</div>
+    </div>
+    <div class="explanation-box">
+        <div class="exp-title"><i class="fas fa-lightbulb"></i> Explanation</div>
+        Persistent diarrhea in children is often caused by post-enteritis syndrome, where mucosal injury from an initial infection leads to temporary lactase deficiency and carbohydrate malabsorption. Management includes temporary lactose restriction and nutritional rehabilitation.
+    </div>
+</div>
+
+<!-- QUESTION 24 (Pediatrics: Hereditary Hyperbilirubinemia - Crigler-Najjar vs Gilbert) -->
+<div class="mcq-card" data-id="24" data-correct="3">
+    <div class="q-num"><i class="fas fa-question-circle" style="color:#1ecbe1;"></i> Q24</div>
+    <div class="question-text">A 3-year-old child with unconjugated hyperbilirubinemia is being evaluated to distinguish between Gilbert syndrome and Crigler-Najjar syndrome type II. Which of the following tests or findings would most strongly support the diagnosis of Crigler-Najjar syndrome type II rather than Gilbert syndrome?</div>
+    <div class="options">
+        <div class="option" data-opt="0">A. Bilirubin levels consistently below 4 mg/dL</div>
+        <div class="option" data-opt="1">B. Normal liver histology on biopsy</div>
+        <div class="option" data-opt="2">C. Family history of similar jaundice</div>
+        <div class="option" data-opt="3">D. Bilirubin levels above 6 mg/dL with significant response to phenobarbital</div>
+        <div class="option" data-opt="4">E. Absence of bilirubin in the urine</div>
+    </div>
+    <div class="explanation-box">
+        <div class="exp-title"><i class="fas fa-lightbulb"></i> Explanation</div>
+        Crigler-Najjar syndrome type II presents with higher bilirubin levels (typically 6-20 mg/dL) compared to Gilbert syndrome (usually <6 mg/dL). A marked reduction in bilirubin (greater than 25-30 percent) with phenobarbital treatment suggests type II, as type I does not respond.
+    </div>
+</div>
+
+<!-- QUESTION 25 (Pediatrics: Acute Hepatitis A - Prevention) -->
+<div class="mcq-card" data-id="25" data-correct="2">
+    <div class="q-num"><i class="fas fa-question-circle" style="color:#1ecbe1;"></i> Q25</div>
+    <div class="question-text">A family is planning an international trip to a country with high hepatitis A endemicity. The parents have a 2-year-old child who has not received hepatitis A vaccine. Which of the following is the most appropriate vaccination schedule for hepatitis A vaccine in a previously unvaccinated 2-year-old child?</div>
+    <div class="options">
+        <div class="option" data-opt="0">A. Single dose provides lifelong immunity; no booster needed</div>
+        <div class="option" data-opt="1">B. Three doses at 0, 1, and 6 months</div>
+        <div class="option" data-opt="2">C. Two doses at 0 and 6-12 months</div>
+        <div class="option" data-opt="3">D. One dose at age 2 years, then a booster at age 18 years</div>
+        <div class="option" data-opt="4">E. Hepatitis A vaccine is not recommended for children under 5 years</div>
+    </div>
+    <div class="explanation-box">
+        <div class="exp-title"><i class="fas fa-lightbulb"></i> Explanation</div>
+        The hepatitis A vaccine (inactivated) is recommended for all children starting at age 12 months. The schedule consists of two doses administered at least 6 months apart. The vaccine induces protective antibody levels in over 95 percent of recipients.
+    </div>
+</div>
+
+<!-- QUESTION 26 (Pediatrics: Infectious Diarrhea - Salmonella) -->
+<div class="mcq-card" data-id="26" data-correct="1">
+    <div class="q-num"><i class="fas fa-question-circle" style="color:#1ecbe1;"></i> Q26</div>
+    <div class="question-text">A 4-year-old child presents with fever, abdominal pain, and watery diarrhea for 3 days. The parents report that the child ate undercooked eggs at a family gathering 2 days before symptoms began. Stool culture grows Salmonella enteritidis. The child is otherwise healthy with no signs of dehydration. Which of the following is the most appropriate management for this child?</div>
+    <div class="options">
+        <div class="option" data-opt="0">A. Oral ciprofloxacin for 7 days</div>
+        <div class="option" data-opt="1">B. Supportive care with hydration; antibiotics only if high-risk (infants, immunocompromised, or severe disease)</div>
+        <div class="option" data-opt="2">C. Oral azithromycin for 3 days</div>
+        <div class="option" data-opt="3">D. Intravenous ceftriaxone for 5 days</div>
+        <div class="option" data-opt="4">E. Oral metronidazole for 10 days</div>
+    </div>
+    <div class="explanation-box">
+        <div class="exp-title"><i class="fas fa-lightbulb"></i> Explanation</div>
+        In otherwise healthy children with uncomplicated Salmonella gastroenteritis, antibiotics are not recommended as they do not shorten the illness and may prolong fecal shedding. Antibiotics are reserved for infants under 3 months, immunocompromised patients, or those with severe disease or bacteremia.
+    </div>
+</div>
+
+<!-- QUESTION 27 (Pediatrics: Infectious Diarrhea - Campylobacter) -->
+<div class="mcq-card" data-id="27" data-correct="3">
+    <div class="q-num"><i class="fas fa-question-circle" style="color:#1ecbe1;"></i> Q27</div>
+    <div class="question-text">A 7-year-old child presents with high fever, severe abdominal pain, and bloody diarrhea. Stool culture grows Campylobacter jejuni. Which of the following long-term complications is most commonly associated with Campylobacter enteritis in children?</div>
+    <div class="options">
+        <div class="option" data-opt="0">A. Hemolytic uremic syndrome</div>
+        <div class="option" data-opt="1">B. Chronic diarrhea with malabsorption</div>
+        <div class="option" data-opt="2">C. Irritable bowel syndrome</div>
+        <div class="option" data-opt="3">D. Guillain-Barré syndrome</div>
+        <div class="option" data-opt="4">E. Reactive arthritis</div>
+    </div>
+    <div class="explanation-box">
+        <div class="exp-title"><i class="fas fa-lightbulb"></i> Explanation</div>
+        Campylobacter jejuni is a leading cause of Guillain-Barré syndrome (GBS) due to molecular mimicry between bacterial lipooligosaccharides and human gangliosides. GBS typically develops 1-3 weeks after the diarrheal illness and can cause ascending paralysis.
+    </div>
+</div>
+
+<!-- QUESTION 28 (Pediatrics: Infectious Diarrhea - Yersinia) -->
+<div class="mcq-card" data-id="28" data-correct="4">
+    <div class="q-num"><i class="fas fa-question-circle" style="color:#1ecbe1;"></i> Q28</div>
+    <div class="question-text">A 6-year-old child presents with right lower quadrant pain, fever, and diarrhea for 5 days. The pain is severe enough to raise concern for appendicitis. Ultrasound shows normal appendix but mesenteric lymphadenopathy. Stool culture grows Yersinia enterocolitica. Which of the following is the most distinguishing feature of Yersinia enterocolitica infection compared to other bacterial enteric pathogens?</div>
+    <div class="options">
+        <div class="option" data-opt="0">A. Bloody diarrhea is always present</div>
+        <div class="option" data-opt="1">B. Transmission occurs primarily through contaminated water</div>
+        <div class="option" data-opt="2">C. Antibiotics are always indicated regardless of severity</div>
+        <div class="option" data-opt="3">D. It commonly causes intussusception in young children</div>
+        <div class="option" data-opt="4">E. It can mimic appendicitis with right lower quadrant pain and mesenteric adenitis</div>
+    </div>
+    <div class="explanation-box">
+        <div class="exp-title"><i class="fas fa-lightbulb"></i> Explanation</div>
+        Yersinia enterocolitica infection commonly presents with right lower quadrant pain and mesenteric lymphadenitis, closely mimicking acute appendicitis. Transmission is via contaminated food (especially undercooked pork) or unpasteurized milk. Most cases are self-limited.
+    </div>
+</div>
+
+<!-- QUESTION 29 (Pediatrics: Infectious Diarrhea - C. difficile) -->
+<div class="mcq-card" data-id="29" data-correct="0">
+    <div class="q-num"><i class="fas fa-question-circle" style="color:#1ecbe1;"></i> Q29</div>
+    <div class="question-text">An 8-year-old child develops profuse, watery diarrhea, abdominal cramps, and fever after completing a 7-day course of amoxicillin for otitis media. The diarrhea persists for 5 days. Stool testing is positive for Clostridioides difficile toxin. Which of the following is the most appropriate first-line treatment for this child?</div>
+    <div class="options">
+        <div class="option" data-opt="0">A. Oral metronidazole or oral vancomycin for 10 days</div>
+        <div class="option" data-opt="1">B. Oral fidaxomicin for 5 days</div>
+        <div class="option" data-opt="2">C. Intravenous metronidazole for 14 days</div>
+        <div class="option" data-opt="3">D. Oral vancomycin plus intravenous immunoglobulin</div>
+        <div class="option" data-opt="4">E. Fecal microbiota transplantation</div>
+    </div>
+    <div class="explanation-box">
+        <div class="exp-title"><i class="fas fa-lightbulb"></i> Explanation</div>
+        For an initial episode of C. difficile infection in children, oral metronidazole or oral vancomycin for 10 days is first-line treatment. The offending antibiotic should be discontinued if possible. Fidaxomicin and fecal transplant are reserved for recurrent or refractory cases.
+    </div>
+</div>
+
+<!-- QUESTION 30 (Pediatrics: Celiac Disease - Dermatitis Herpetiformis) -->
+<div class="mcq-card" data-id="30" data-correct="2">
+    <div class="q-num"><i class="fas fa-question-circle" style="color:#1ecbe1;"></i> Q30</div>
+    <div class="question-text">A 9-year-old child presents with an intensely pruritic, vesicular rash on the elbows, knees, buttocks, and scalp. The rash has been present for several months and does not improve with topical corticosteroids. The child also reports intermittent abdominal pain and loose stools. Which of the following is the most likely diagnosis?</div>
+    <div class="options">
+        <div class="option" data-opt="0">A. Atopic dermatitis</div>
+        <div class="option" data-opt="1">B. Scabies</div>
+        <div class="option" data-opt="2">C. Dermatitis herpetiformis (cutaneous manifestation of celiac disease)</div>
+        <div class="option" data-opt="3">D. Psoriasis</div>
+        <div class="option" data-opt="4">E. Pityriasis rosea</div>
+    </div>
+    <div class="explanation-box">
+        <div class="exp-title"><i class="fas fa-lightbulb"></i> Explanation</div>
+        Dermatitis herpetiformis is the cutaneous manifestation of celiac disease, characterized by an intensely pruritic, vesicular rash on extensor surfaces. It responds to a gluten-free diet. Dapsone may be used for short-term symptom control but does not treat the underlying disease.
+    </div>
+</div>
+
+<!-- QUESTION 31 (Pediatrics: Celiac Disease - Refractory) -->
+<div class="mcq-card" data-id="31" data-correct="3">
+    <div class="q-num"><i class="fas fa-question-circle" style="color:#1ecbe1;"></i> Q31</div>
+    <div class="question-text">A 14-year-old child with biopsy-proven celiac disease has persistent diarrhea, weight loss, and villous atrophy despite adhering to a strict gluten-free diet for 18 months. There is no evidence of other causes of villous atrophy. Which of the following is the most likely diagnosis?</div>
+    <div class="options">
+        <div class="option" data-opt="0">A. Incorrect diagnosis of celiac disease</div>
+        <div class="option" data-opt="1">B. Concurrent lactose intolerance</div>
+        <div class="option" data-opt="2">C. Small intestinal bacterial overgrowth (SIBO)</div>
+        <div class="option" data-opt="3">D. Refractory celiac disease type I or II</div>
+        <div class="option" data-opt="4">E. Crohn disease involving the duodenum</div>
+    </div>
+    <div class="explanation-box">
+        <div class="exp-title"><i class="fas fa-lightbulb"></i> Explanation</div>
+        Refractory celiac disease is defined by persistent symptoms and villous atrophy despite a strict gluten-free diet for at least 12 months after excluding other causes. Type I has normal intraepithelial lymphocytes; Type II has aberrant (clonal) lymphocytes and carries a worse prognosis.
+    </div>
+</div>
+
+<!-- QUESTION 32 (Pediatrics: Hereditary Hyperbilirubinemia - Physiologic Jaundice) -->
+<div class="mcq-card" data-id="32" data-correct="1">
+    <div class="q-num"><i class="fas fa-question-circle" style="color:#1ecbe1;"></i> Q32</div>
+    <div class="question-text">A 2-day-old term newborn is noted to have jaundice. Total serum bilirubin is 8 mg/dL with a direct fraction of 0.4 mg/dL. The newborn is feeding well, has no signs of illness, and has passed meconium. Which of the following best describes the timing and characteristics of physiologic jaundice in term newborns?</div>
+    <div class="options">
+        <div class="option" data-opt="0">A. Appears within 12 hours of birth and peaks at 24 hours</div>
+        <div class="option" data-opt="1">B. Appears after 24 hours of life, peaks at 3-5 days, and resolves by 2 weeks</div>
+        <div class="option" data-opt="2">C. Appears after 2 weeks of life and persists for several months</div>
+        <div class="option" data-opt="3">D. Always presents with conjugated hyperbilirubinemia</div>
+        <div class="option" data-opt="4">E. Requires phototherapy in all cases</div>
+    </div>
+    <div class="explanation-box">
+        <div class="exp-title"><i class="fas fa-lightbulb"></i> Explanation</div>
+        Physiologic jaundice in term newborns appears after 24 hours of life, peaks at day 3-5 with bilirubin levels typically below 12-13 mg/dL, and resolves by 2 weeks of age. It is unconjugated, asymptomatic, and generally does not require treatment unless levels exceed phototherapy thresholds.
+    </div>
+</div>
+
+<!-- QUESTION 33 (Pediatrics: Hereditary Hyperbilirubinemia - Breastfeeding vs Breast Milk Jaundice) -->
+<div class="mcq-card" data-id="33" data-correct="4">
+    <div class="q-num"><i class="fas fa-question-circle" style="color:#1ecbe1;"></i> Q33</div>
+    <div class="question-text">A 3-day-old breastfed newborn has jaundice. Total bilirubin is 11 mg/dL. The newborn lost 9 percent of birth weight and has not yet passed meconium. Which of the following is the most appropriate initial intervention for this infant?</div>
+    <div class="options">
+        <div class="option" data-opt="0">A. Temporary cessation of breastfeeding</div>
+        <div class="option" data-opt="1">B. Exchange transfusion</div>
+        <div class="option" data-opt="2">C. Phenobarbital therapy</div>
+        <div class="option" data-opt="3">D. Phototherapy</div>
+        <div class="option" data-opt="4">E. Increase feeding frequency and assess for adequate intake</div>
+    </div>
+    <div class="explanation-box">
+        <div class="exp-title"><i class="fas fa-lightbulb"></i> Explanation</div>
+        Breastfeeding jaundice is due to inadequate milk intake leading to dehydration and reduced bilirubin excretion. The first-line intervention is to increase feeding frequency (8-12 times per day) and ensure adequate intake. Supplementation with formula may be needed temporarily, but breastfeeding should continue.
+    </div>
+</div>
+
+<!-- QUESTION 34 (Pediatrics: Acute Hepatitis A - Extrahepatic Manifestations) -->
+<div class="mcq-card" data-id="34" data-correct="0">
+    <div class="q-num"><i class="fas fa-question-circle" style="color:#1ecbe1;"></i> Q34</div>
+    <div class="question-text">A 6-year-old child with acute hepatitis A infection develops a non-pruritic, maculopapular rash and arthralgias involving the knees and ankles. These symptoms began 5 days after the onset of jaundice. Which of the following is the most accurate statement regarding extrahepatic manifestations of acute hepatitis A?</div>
+    <div class="options">
+        <div class="option" data-opt="0">A. Extrahepatic manifestations such as rash and arthralgias are rare but can occur during the prodromal or early icteric phase</div>
+        <div class="option" data-opt="1">B. Extrahepatic manifestations indicate progression to chronic hepatitis A</div>
+        <div class="option" data-opt="2">C. Arthralgias and rash are only seen in adults with hepatitis A</div>
+        <div class="option" data-opt="3">D. Intravenous immunoglobulin is required for treatment of extrahepatic manifestations</div>
+        <div class="option" data-opt="4">E. Extrahepatic manifestations are always accompanied by prolonged cholestasis</div>
+    </div>
+    <div class="explanation-box">
+        <div class="exp-title"><i class="fas fa-lightbulb"></i> Explanation</div>
+        Extrahepatic manifestations of acute hepatitis A, including rash, arthralgias, vasculitis, and acute kidney injury, are rare but can occur. They are typically self-limited and resolve as the hepatitis resolves. Chronic hepatitis A does not occur, so these do not indicate chronicity.
+    </div>
+</div>
+
+<!-- QUESTION 35 (Pediatrics: Celiac Disease - Screening in At-Risk Populations) -->
+<div class="mcq-card" data-id="35" data-correct="2">
+    <div class="q-num"><i class="fas fa-question-circle" style="color:#1ecbe1;"></i> Q35</div>
+    <div class="question-text">An 8-year-old child with type 1 diabetes mellitus is being evaluated for possible celiac disease. The child has no gastrointestinal symptoms. Which of the following is the most appropriate screening recommendation for celiac disease in asymptomatic children with type 1 diabetes?</div>
+    <div class="options">
+        <div class="option" data-opt="0">A. No screening is needed in asymptomatic children</div>
+        <div class="option" data-opt="1">B. Screening only if there is a family history of celiac disease</div>
+        <div class="option" data-opt="2">C. Screening at diagnosis of diabetes and periodically thereafter (every 1-2 years)</div>
+        <div class="option" data-opt="3">D. Single screening at age 18 years</div>
+        <div class="option" data-opt="4">E. Screening only if hemoglobin A1c is poorly controlled</div>
+    </div>
+    <div class="explanation-box">
+        <div class="exp-title"><i class="fas fa-lightbulb"></i> Explanation</div>
+        Children with type 1 diabetes are at increased risk for celiac disease (5-10 percent). Screening with anti-tTG IgA and total IgA should be performed at diagnosis and periodically (every 1-2 years) even in asymptomatic children, as subclinical celiac disease can affect growth and nutrition.
+    </div>
+</div>
+
+<!-- QUESTION 36 (Pediatrics: Infectious Diarrhea - Cholera) -->
+<div class="mcq-card" data-id="36" data-correct="3">
+    <div class="q-num"><i class="fas fa-question-circle" style="color:#1ecbe1;"></i> Q36</div>
+    <div class="question-text">A 5-year-old child in a refugee camp presents with profuse, painless, watery diarrhea described as rice-water stool. The child is severely dehydrated with sunken eyes, poor skin turgor, and lethargy. Which of the following is the most appropriate initial rehydration strategy and specific treatment for suspected cholera?</div>
+    <div class="options">
+        <div class="option" data-opt="0">A. Oral rehydration solution alone</div>
+        <div class="option" data-opt="1">B. Intravenous dextrose 5% with 0.45% normal saline</div>
+        <div class="option" data-opt="2">C. Oral rehydration solution plus oral vancomycin</div>
+        <div class="option" data-opt="3">D. Intravenous Ringer lactate (or normal saline) followed by ORS, plus oral azithromycin</div>
+        <div class="option" data-opt="4">E. Intravenous antibiotics alone without rehydration</div>
+    </div>
+    <div class="explanation-box">
+        <div class="exp-title"><i class="fas fa-lightbulb"></i> Explanation</div>
+        Severe cholera requires aggressive intravenous rehydration with Ringer lactate (preferred) or normal saline, followed by ORS for ongoing losses. Antibiotics (azithromycin or doxycycline) reduce the duration and volume of diarrhea. Cholera vaccination is an important preventive measure.
+    </div>
+</div>
+
+<!-- QUESTION 37 (Pediatrics: Lactase Deficiency - Secondary) -->
+<div class="mcq-card" data-id="37" data-correct="1">
+    <div class="q-num"><i class="fas fa-question-circle" style="color:#1ecbe1;"></i> Q37</div>
+    <div class="question-text">A 12-month-old infant develops acute gastroenteritis with rotavirus infection. Following resolution of the acute illness, the infant continues to have watery, frothy diarrhea and abdominal distension after drinking milk. Stool pH is acidic with positive reducing substances. Which of the following is the most likely diagnosis?</div>
+    <div class="options">
+        <div class="option" data-opt="0">A. Primary (congenital) lactase deficiency</div>
+        <div class="option" data-opt="1">B. Secondary lactase deficiency due to mucosal injury</div>
+        <div class="option" data-opt="2">C. Cow's milk protein allergy</div>
+        <div class="option" data-opt="3">D. Glucose-galactose malabsorption</div>
+        <div class="option" data-opt="4">E. Sucrase-isomaltase deficiency</div>
+    </div>
+    <div class="explanation-box">
+        <div class="exp-title"><i class="fas fa-lightbulb"></i> Explanation</div>
+        Secondary lactase deficiency occurs when infectious or inflammatory injury to the intestinal mucosa damages the brush border, where lactase is located. It is temporary, and symptoms resolve within 4-8 weeks as the mucosa heals. A temporary lactose-free diet is recommended.
+    </div>
+</div>
+
+<!-- QUESTION 38 (Pediatrics: Celiac Disease - Growth Failure) -->
+<div class="mcq-card" data-id="38" data-correct="4">
+    <div class="q-num"><i class="fas fa-question-circle" style="color:#1ecbe1;"></i> Q38</div>
+    <div class="question-text">A 10-year-old child presents with short stature (height <5th percentile) and delayed puberty. The child has no gastrointestinal symptoms. Laboratory studies show iron deficiency anemia and positive anti-tissue transglutaminase antibodies. Which of the following is the most likely diagnosis, and what is the expected outcome with treatment?</div>
+    <div class="options">
+        <div class="option" data-opt="0">A. Isolated growth hormone deficiency; growth hormone therapy</div>
+        <div class="option" data-opt="1">B. Constitutional growth delay; reassurance</div>
+        <div class="option" data-opt="2">C. Hypothyroidism; levothyroxine replacement</div>
+        <div class="option" data-opt="3">D. Inflammatory bowel disease; anti-TNF therapy</div>
+        <div class="option" data-opt="4">E. Celiac disease (silent form); initiation of gluten-free diet often leads to catch-up growth</div>
+    </div>
+    <div class="explanation-box">
+        <div class="exp-title"><i class="fas fa-lightbulb"></i> Explanation</div>
+        Celiac disease can present with extraintestinal manifestations such as short stature, iron deficiency anemia, or delayed puberty without gastrointestinal symptoms (silent celiac disease). A gluten-free diet often results in significant catch-up growth and normalization of pubertal development.
+    </div>
+</div>
+
+<!-- QUESTION 39 (Pediatrics: Acute Hepatitis A - Cholestatic Variant) -->
+<div class="mcq-card" data-id="39" data-correct="0">
+    <div class="q-num"><i class="fas fa-question-circle" style="color:#1ecbe1;"></i> Q39</div>
+    <div class="question-text">A 9-year-old child with acute hepatitis A has persistent jaundice for 8 weeks. Laboratory studies show total bilirubin 12 mg/dL with direct bilirubin 8 mg/dL, alkaline phosphatase 450 U/L, and GGT 380 U/L. Transaminases have normalized. Which of the following is the most appropriate management for cholestatic hepatitis A?</div>
+    <div class="options">
+        <div class="option" data-opt="0">A. Supportive care; cholestatic variant usually resolves spontaneously over several months</div>
+        <div class="option" data-opt="1">B. Ursodeoxycholic acid and corticosteroids</div>
+        <div class="option" data-opt="2">C. Endoscopic retrograde cholangiopancreatography (ERCP)</div>
+        <div class="option" data-opt="3">D. Liver transplantation evaluation</div>
+        <div class="option" data-opt="4">E. Antiviral therapy with ribavirin</div>
+    </div>
+    <div class="explanation-box">
+        <div class="exp-title"><i class="fas fa-lightbulb"></i> Explanation</div>
+        Cholestatic hepatitis A is an atypical presentation characterized by prolonged jaundice (more than 4 weeks) with elevated alkaline phosphatase. It is self-limited and resolves spontaneously over 2-6 months. Ursodeoxycholic acid may be used symptomatically but does not alter the course.
+    </div>
+</div>
+
+<!-- QUESTION 40 (Pediatrics: Infectious Diarrhea - Prevention) -->
+<div class="mcq-card" data-id="40" data-correct="2">
+    <div class="q-num"><i class="fas fa-question-circle" style="color:#1ecbe1;"></i> Q40</div>
+    <div class="question-text">A mother asks about the most effective ways to prevent diarrheal illness in her 6-month-old infant. Which of the following interventions has been shown to be most effective in reducing the incidence and severity of diarrheal diseases globally?</div>
+    <div class="options">
+        <div class="option" data-opt="0">A. Routine antibiotic prophylaxis</div>
+        <div class="option" data-opt="1">B. Exclusive formula feeding instead of breastfeeding</div>
+        <div class="option" data-opt="2">C. Exclusive breastfeeding for the first 6 months, rotavirus vaccination, and improved sanitation</div>
+        <div class="option" data-opt="3">D. Routine use of probiotics</div>
+        <div class="option" data-opt="4">E. Boiling all drinking water and using hand sanitizer</div>
+    </div>
+    <div class="explanation-box">
+        <div class="exp-title"><i class="fas fa-lightbulb"></i> Explanation</div>
+        The WHO recommends exclusive breastfeeding for the first 6 months, rotavirus vaccination, improved sanitation and hygiene, and zinc supplementation for diarrhea prevention. These interventions have significantly reduced global diarrhea-related mortality.
+    </div>
+</div>
+
+<!-- QUESTION 41 (Pediatrics: Hereditary Hyperbilirubinemia - Kernicterus Prevention) -->
+<div class="mcq-card" data-id="41" data-correct="1">
+    <div class="q-num"><i class="fas fa-question-circle" style="color:#1ecbe1;"></i> Q41</div>
+    <div class="question-text">A 4-day-old term newborn has a total serum bilirubin of 22 mg/dL. The infant is lethargic and has poor feeding. Which of the following is the most urgent intervention to prevent kernicterus?</div>
+    <div class="options">
+        <div class="option" data-opt="0">A. Intravenous fluids only</div>
+        <div class="option" data-opt="1">B. Exchange transfusion</div>
+        <div class="option" data-opt="2">C. Intensive phototherapy with monitoring</div>
+        <div class="option" data-opt="3">D. Phenobarbital therapy</div>
+        <div class="option" data-opt="4">E. Intravenous immunoglobulin (IVIG)</div>
+    </div>
+    <div class="explanation-box">
+        <div class="exp-title"><i class="fas fa-lightbulb"></i> Explanation</div>
+        Exchange transfusion is indicated when intensive phototherapy fails to lower bilirubin or when bilirubin levels approach the exchange threshold, especially in the presence of neurological symptoms (lethargy, poor feeding). Kernicterus results from bilirubin deposition in the basal ganglia.
+    </div>
+</div>
+
+<!-- QUESTION 42 (Pediatrics: Celiac Disease - HLA Typing) -->
+<div class="mcq-card" data-id="42" data-correct="3">
+    <div class="q-num"><i class="fas fa-question-circle" style="color:#1ecbe1;"></i> Q42</div>
+    <div class="question-text">A 5-year-old child has a first-degree relative with celiac disease. The parents request testing for the child, who is asymptomatic. Which of the following statements regarding HLA typing for celiac disease is most accurate?</div>
+    <div class="options">
+        <div class="option" data-opt="0">A. Positive HLA-DQ2 or HLA-DQ8 confirms the diagnosis of celiac disease</div>
+        <div class="option" data-opt="1">B. HLA typing is the recommended screening test for asymptomatic at-risk children</div>
+        <div class="option" data-opt="2">C. Negative HLA typing confirms the diagnosis of celiac disease</div>
+        <div class="option" data-opt="3">D. Negative HLA-DQ2 and HLA-DQ8 essentially excludes celiac disease due to high negative predictive value</div>
+        <div class="option" data-opt="4">E. HLA typing is required annually for all at-risk children</div>
+    </div>
+    <div class="explanation-box">
+        <div class="exp-title"><i class="fas fa-lightbulb"></i> Explanation</div>
+        HLA-DQ2 and HLA-DQ8 are necessary but not sufficient for celiac disease. Negative HLA typing has a high negative predictive value (over 99 percent) and essentially excludes the diagnosis. However, positive typing does not diagnose celiac disease, as most HLA-positive individuals never develop it.
+    </div>
+</div>
+
+<!-- QUESTION 43 (Pediatrics: Infectious Diarrhea - Entamoeba histolytica) -->
+<div class="mcq-card" data-id="43" data-correct="0">
+    <div class="q-num"><i class="fas fa-question-circle" style="color:#1ecbe1;"></i> Q43</div>
+    <div class="question-text">A 10-year-old child presents with bloody diarrhea, abdominal pain, and tenesmus for 2 weeks. The child recently returned from travel to India. Stool microscopy shows trophozoites with ingested red blood cells. Which of the following is the most appropriate treatment for amebic dysentery?</div>
+    <div class="options">
+        <div class="option" data-opt="0">A. Metronidazole followed by a luminal agent (paromomycin or iodoquinol)</div>
+        <div class="option" data-opt="1">B. Oral vancomycin for 14 days</div>
+        <div class="option" data-opt="2">C. Nitazoxanide monotherapy for 7 days</div>
+        <div class="option" data-opt="3">D. Metronidazole alone for 10 days</div>
+        <div class="option" data-opt="4">E. Albendazole for 3 days</div>
+    </div>
+    <div class="explanation-box">
+        <div class="exp-title"><i class="fas fa-lightbulb"></i> Explanation</div>
+        Invasive amebiasis (dysentery or liver abscess) requires treatment with a tissue-active agent (metronidazole or tinidazole) followed by a luminal agent (paromomycin or iodoquinol) to eradicate cysts in the intestine and prevent relapse.
+    </div>
+</div>
+
+<!-- QUESTION 44 (Pediatrics: Acute Hepatitis A - Post-exposure Prophylaxis) -->
+<div class="mcq-card" data-id="44" data-correct="4">
+    <div class="q-num"><i class="fas fa-question-circle" style="color:#1ecbe1;"></i> Q44</div>
+    <div class="question-text">A 3-year-old child in a daycare center has been diagnosed with acute hepatitis A. The parents of a 2-year-old child who attends the same daycare ask about prevention. The exposure occurred 10 days ago. Which of the following is the most appropriate post-exposure prophylaxis for the unvaccinated 2-year-old child?</div>
+    <div class="options">
+        <div class="option" data-opt="0">A. No prophylaxis is needed after 7 days</div>
+        <div class="option" data-opt="1">B. Hepatitis A vaccine alone</div>
+        <div class="option" data-opt="2">C. Immune globulin alone</div>
+        <div class="option" data-opt="3">D. Both hepatitis A vaccine and immune globulin</div>
+        <div class="option" data-opt="4">E. Hepatitis A vaccine or immune globulin within 14 days of exposure</div>
+    </div>
+    <div class="explanation-box">
+        <div class="exp-title"><i class="fas fa-lightbulb"></i> Explanation</div>
+        For post-exposure prophylaxis, either hepatitis A vaccine or immune globulin can be given within 14 days of exposure to prevent infection. Vaccine is preferred for healthy individuals 12 months to 40 years old. Immune globulin is used for older adults, infants, or immunocompromised individuals.
+    </div>
+</div>
+
+<!-- QUESTION 45 (Pediatrics: Celiac Disease - Iron Deficiency) -->
+<div class="mcq-card" data-id="45" data-correct="2">
+    <div class="q-num"><i class="fas fa-question-circle" style="color:#1ecbe1;"></i> Q45</div>
+    <div class="question-text">A 7-year-old child presents with pallor and fatigue. Complete blood count shows microcytic anemia (hemoglobin 8.5 g/dL, MCV 70 fL). Iron studies show low serum iron, low ferritin, and high TIBC. The child has no gastrointestinal symptoms. Oral iron supplementation for 3 months fails to correct the anemia. Which of the following should be considered next?</div>
+    <div class="options">
+        <div class="option" data-opt="0">A. Increase the dose of oral iron</div>
+        <div class="option" data-opt="1">B. Switch to intravenous iron therapy</div>
+        <div class="option" data-opt="2">C. Screen for celiac disease with anti-tissue transglutaminase antibodies</div>
+        <div class="option" data-opt="3">D. Bone marrow aspiration for iron stores</div>
+        <div class="option" data-opt="4">E. Hemoglobin electrophoresis for thalassemia</div>
+    </div>
+    <div class="explanation-box">
+        <div class="exp-title"><i class="fas fa-lightbulb"></i> Explanation</div>
+        Iron deficiency anemia refractory to oral iron therapy in a child should prompt evaluation for malabsorption, especially celiac disease. Celiac disease can cause iron deficiency due to duodenal mucosal injury in the absence of gastrointestinal symptoms.
+    </div>
+</div>
+
+<!-- QUESTION 46 (Pediatrics: Infectious Diarrhea - Cryptosporidium) -->
+<div class="mcq-card" data-id="46" data-correct="3">
+    <div class="q-num"><i class="fas fa-question-circle" style="color:#1ecbe1;"></i> Q46</div>
+    <div class="question-text">A 4-year-old immunocompetent child presents with watery diarrhea, abdominal cramps, and low-grade fever for 10 days. The child attends a daycare center with a wading pool. Stool testing is positive for Cryptosporidium. Which of the following is the most appropriate treatment?</div>
+    <div class="options">
+        <div class="option" data-opt="0">A. Metronidazole for 7 days</div>
+        <div class="option" data-opt="1">B. Azithromycin for 5 days</div>
+        <div class="option" data-opt="2">C. Ciprofloxacin for 7 days</div>
+        <div class="option" data-opt="3">D. Nitazoxanide for 3 days</div>
+        <div class="option" data-opt="4">E. Supportive care only; immunocompetent children usually recover spontaneously</div>
+    </div>
+    <div class="explanation-box">
+        <div class="exp-title"><i class="fas fa-lightbulb"></i> Explanation</div>
+        In immunocompetent children, cryptosporidiosis is usually self-limited. Nitazoxanide is approved for treatment and may shorten the duration of diarrhea, but supportive care is often sufficient. In immunocompromised patients, it can cause severe, prolonged illness.
+    </div>
+</div>
+
+<!-- QUESTION 47 (Pediatrics: Hereditary Hyperbilirubinemia - Breast Milk Jaundice Management) -->
+<div class="mcq-card" data-id="47" data-correct="0">
+    <div class="q-num"><i class="fas fa-question-circle" style="color:#1ecbe1;"></i> Q47</div>
+    <div class="question-text">A 2-week-old breastfed newborn presents with jaundice. The baby is well-appearing, gaining weight appropriately, and has no signs of illness. Total bilirubin is 15 mg/dL with a direct fraction of 0.5 mg/dL. The bilirubin peaked at day 10 and is now gradually decreasing. Which of the following is the most appropriate management?</div>
+    <div class="options">
+        <div class="option" data-opt="0">A. Continue breastfeeding; monitor bilirubin levels</div>
+        <div class="option" data-opt="1">B. Stop breastfeeding for 48 hours and substitute with formula</div>
+        <div class="option" data-opt="2">C. Start phototherapy immediately</div>
+        <div class="option" data-opt="3">D. Perform exchange transfusion</div>
+        <div class="option" data-opt="4">E. Start phenobarbital therapy</div>
+    </div>
+    <div class="explanation-box">
+        <div class="exp-title"><i class="fas fa-lightbulb"></i> Explanation</div>
+        Breast milk jaundice is a benign condition in healthy, thriving breastfed infants. It typically peaks around day 10-14 and gradually resolves over several weeks. No treatment is needed; breastfeeding should continue. Temporary interruption is not recommended and does not change the diagnosis.
+    </div>
+</div>
+
+<!-- QUESTION 48 (Pediatrics: Acute Hepatitis A - Relapsing Hepatitis) -->
+<div class="mcq-card" data-id="48" data-correct="4">
+    <div class="q-num"><i class="fas fa-question-circle" style="color:#1ecbe1;"></i> Q48</div>
+    <div class="question-text">A 7-year-old child with acute hepatitis A had complete clinical and biochemical recovery. Four weeks later, the child develops recurrent jaundice, fatigue, and elevated transaminases. Which of the following is the most likely diagnosis?</div>
+    <div class="options">
+        <div class="option" data-opt="0">A. Chronic hepatitis A infection</div>
+        <div class="option" data-opt="1">B. Superinfection with hepatitis B</div>
+        <div class="option" data-opt="2">C. Autoimmune hepatitis</div>
+        <div class="option" data-opt="3">D. Wilson disease presenting with acute liver failure</div>
+        <div class="option" data-opt="4">E. Relapsing hepatitis A (biphasic or relapsing course)</div>
+    </div>
+    <div class="explanation-box">
+        <div class="exp-title"><i class="fas fa-lightbulb"></i> Explanation</div>
+        Approximately 10-15 percent of patients with hepatitis A experience a relapsing course, with recurrence of symptoms and elevated liver enzymes after initial recovery. This is a benign phenomenon that does not progress to chronic hepatitis and resolves spontaneously.
+    </div>
+</div>
+
+<!-- QUESTION 49 (Pediatrics: Celiac Disease - Villous Atrophy Grading) -->
+<div class="mcq-card" data-id="49" data-correct="1">
+    <div class="q-num"><i class="fas fa-question-circle" style="color:#1ecbe1;"></i> Q49</div>
+    <div class="question-text">A duodenal biopsy from a child with suspected celiac disease shows increased intraepithelial lymphocytes (greater than 25 per 100 enterocytes) with normal villous architecture and no crypt hyperplasia. According to the Marsh classification, which stage does this represent, and is it diagnostic of celiac disease?</div>
+    <div class="options">
+        <div class="option" data-opt="0">A. Marsh 0 (normal); not consistent with celiac disease</div>
+        <div class="option" data-opt="1">B. Marsh 1; may be seen in celiac disease but is not specific (can also occur in other conditions)</div>
+        <div class="option" data-opt="2">C. Marsh 2; diagnostic of celiac disease</div>
+        <div class="option" data-opt="3">D. Marsh 3a; diagnostic of celiac disease</div>
+        <div class="option" data-opt="4">E. Marsh 3c; diagnostic of celiac disease</div>
+    </div>
+    <div class="explanation-box">
+        <div class="exp-title"><i class="fas fa-lightbulb"></i> Explanation</div>
+        Marsh 1 histology (increased intraepithelial lymphocytes with normal villi) is not specific for celiac disease. It can be seen in other conditions such as Helicobacter pylori infection, NSAID use, giardiasis, common variable immunodeficiency, and autoimmune enteropathy.
+    </div>
+</div>
+
+<!-- QUESTION 50 (Pediatrics: Infectious Diarrhea - Rotavirus Vaccination) -->
+<div class="mcq-card" data-id="50" data-correct="2">
+    <div class="q-num"><i class="fas fa-question-circle" style="color:#1ecbe1;"></i> Q50</div>
+    <div class="question-text">A 2-month-old infant is scheduled for routine immunizations. The rotavirus vaccine is due. Which of the following is an absolute contraindication to rotavirus vaccination in an infant?</div>
+    <div class="options">
+        <div class="option" data-opt="0">A. Mild acute illness with low-grade fever</div>
+        <div class="option" data-opt="1">B. History of mild gastroesophageal reflux</div>
+        <div class="option" data-opt="2">C. History of intussusception or severe combined immunodeficiency (SCID)</div>
+        <div class="option" data-opt="3">D. Prematurity (born at 34 weeks gestation)</div>
+        <div class="option" data-opt="4">E. Breastfeeding at the time of vaccination</div>
+    </div>
+    <div class="explanation-box">
+        <div class="exp-title"><i class="fas fa-lightbulb"></i> Explanation</div>
+        Rotavirus vaccine is contraindicated in infants with a history of intussusception, severe combined immunodeficiency (SCID), or a severe allergic reaction to a previous dose. The first dose must be given between 6 and 14 weeks 6 days of age, and the last dose by 8 months of age.
+    </div>
+</div>
+<!-- QUESTION 51 (Pediatrics: Infectious Diarrhea - Norovirus) -->
+<div class="mcq-card" data-id="51" data-correct="3">
+    <div class="q-num"><i class="fas fa-question-circle" style="color:#1ecbe1;"></i> Q51</div>
+    <div class="question-text">A 6-year-old child develops acute-onset vomiting and watery diarrhea within 24 hours of attending a birthday party. Several other children who attended the same party developed similar symptoms. Which of the following is the most likely causative agent, and what is the characteristic clinical feature?</div>
+    <div class="options">
+        <div class="option" data-opt="0">A. Rotavirus; severe diarrhea lasting 7-10 days</div>
+        <div class="option" data-opt="1">B. Adenovirus; low-grade fever and conjunctivitis</div>
+        <div class="option" data-opt="2">C. Astrovirus; primarily affects infants under 1 year</div>
+        <div class="option" data-opt="3">D. Norovirus; projectile vomiting, short incubation period (12-48 hours), and rapid resolution</div>
+        <div class="option" data-opt="4">E. Sapovirus; bloody diarrhea and high fever</div>
+    </div>
+    <div class="explanation-box">
+        <div class="exp-title"><i class="fas fa-lightbulb"></i> Explanation</div>
+        Norovirus is the most common cause of acute gastroenteritis outbreaks in all age groups. It has a short incubation period (12-48 hours), presents with prominent vomiting ("winter vomiting disease"), and typically resolves within 24-72 hours. Transmission is fecal-oral and airborne via vomitus.
+    </div>
+</div>
+
+<!-- QUESTION 52 (Pediatrics: Celiac Disease - Osteoporosis) -->
+<div class="mcq-card" data-id="52" data-correct="0">
+    <div class="q-num"><i class="fas fa-question-circle" style="color:#1ecbe1;"></i> Q52</div>
+    <div class="question-text">A 14-year-old adolescent with newly diagnosed celiac disease has a bone density scan that shows low bone mineral density for age. Which of the following is the most appropriate initial management for bone disease in this patient?</div>
+    <div class="options">
+        <div class="option" data-opt="0">A. Strict gluten-free diet with adequate calcium and vitamin D supplementation</div>
+        <div class="option" data-opt="1">B. Oral bisphosphonate therapy (alendronate)</div>
+        <div class="option" data-opt="2">C. Teriparatide (PTH analogue)</div>
+        <div class="option" data-opt="3">D. Calcitonin nasal spray</div>
+        <div class="option" data-opt="4">E. Denosumab injection</div>
+    </div>
+    <div class="explanation-box">
+        <div class="exp-title"><i class="fas fa-lightbulb"></i> Explanation</div>
+        Low bone mineral density in newly diagnosed celiac disease is due to malabsorption of calcium and vitamin D. A strict gluten-free diet with adequate calcium and vitamin D intake typically normalizes bone density within 1-2 years. Bisphosphonates are reserved for adults with persistent osteoporosis despite treatment.
+    </div>
+</div>
+
+<!-- QUESTION 53 (Pediatrics: Hereditary Hyperbilirubinemia - Crigler-Najjar Type I Treatment) -->
+<div class="mcq-card" data-id="53" data-correct="2">
+    <div class="q-num"><i class="fas fa-question-circle" style="color:#1ecbe1;"></i> Q53</div>
+    <div class="question-text">A 1-year-old child with Crigler-Najjar syndrome type I has persistent unconjugated hyperbilirubinemia despite intensive phototherapy (12-16 hours daily). Which of the following is the only definitive treatment for this condition that prevents neurological complications?</div>
+    <div class="options">
+        <div class="option" data-opt="0">A. Phenobarbital therapy</div>
+        <div class="option" data-opt="1">B. Plasmapheresis</div>
+        <div class="option" data-opt="2">C. Liver transplantation</div>
+        <div class="option" data-opt="3">D. Exchange transfusion</div>
+        <div class="option" data-opt="4">E. Ursodeoxycholic acid</div>
+    </div>
+    <div class="explanation-box">
+        <div class="exp-title"><i class="fas fa-lightbulb"></i> Explanation</div>
+        Crigler-Najjar syndrome type I has no residual UGT1A1 activity and does not respond to phenobarbital. Lifelong intensive phototherapy can help control bilirubin levels, but liver transplantation is the only definitive treatment that prevents kernicterus and neurological damage.
+    </div>
+</div>
+
+<!-- QUESTION 54 (Pediatrics: Acute Hepatitis A - Atypical Presentation) -->
+<div class="mcq-card" data-id="54" data-correct="4">
+    <div class="q-num"><i class="fas fa-question-circle" style="color:#1ecbe1;"></i> Q54</div>
+    <div class="question-text">A 6-year-old child presents with fever, abdominal pain, and jaundice. Laboratory studies show AST 1800 U/L, ALT 2200 U/L, INR 1.1, and total bilirubin 6 mg/dL. IgM anti-HAV is positive. Which of the following best predicts the likelihood of acute liver failure in this child?</div>
+    <div class="options">
+        <div class="option" data-opt="0">A. Age less than 2 years</div>
+        <div class="option" data-opt="1">B. Female sex</div>
+        <div class="option" data-opt="2">C. Peak ALT level greater than 3000 U/L</div>
+        <div class="option" data-opt="3">D. Prolonged prothrombin time (INR >1.5)</div>
+        <div class="option" data-opt="4">E. Presence of extrahepatic manifestations</div>
+    </div>
+    <div class="explanation-box">
+        <div class="exp-title"><i class="fas fa-lightbulb"></i> Explanation</div>
+        In acute hepatitis A, the degree of transaminase elevation does not predict severity. Prolonged prothrombin time (INR >1.5) indicates significant synthetic dysfunction and is the most important predictor of acute liver failure. Fulminant hepatitis A is rare (<1 percent) but more common in adults and those with underlying liver disease.
+    </div>
+</div>
+
+<!-- QUESTION 55 (Pediatrics: Lactase Deficiency - Diagnosis) -->
+<div class="mcq-card" data-id="55" data-correct="1">
+    <div class="q-num"><i class="fas fa-question-circle" style="color:#1ecbe1;"></i> Q55</div>
+    <div class="question-text">A 9-year-old child has episodic abdominal pain, bloating, and diarrhea after consuming dairy products. The parents want a definitive diagnosis before eliminating dairy from the diet. Which of the following tests is considered the gold standard for diagnosing lactose malabsorption?</div>
+    <div class="options">
+        <div class="option" data-opt="0">A. Stool pH and reducing substances</div>
+        <div class="option" data-opt="1">B. Hydrogen breath test after oral lactose load</div>
+        <div class="option" data-opt="2">C. Small bowel biopsy for disaccharidase assay</div>
+        <div class="option" data-opt="3">D. Lactose tolerance test with serial blood glucose measurements</div>
+        <div class="option" data-opt="4">E. Genetic testing for LCT gene polymorphism</div>
+    </div>
+    <div class="explanation-box">
+        <div class="exp-title"><i class="fas fa-lightbulb"></i> Explanation</div>
+        The hydrogen breath test after oral lactose load is the gold standard for diagnosing lactose malabsorption. It is non-invasive, sensitive, and specific. A rise in exhaled hydrogen of >20 ppm above baseline indicates malabsorption. Small bowel biopsy is rarely needed.
+    </div>
+</div>
+
+<!-- QUESTION 56 (Pediatrics: Infectious Diarrhea - Management of Moderate Dehydration) -->
+<div class="mcq-card" data-id="56" data-correct="3">
+    <div class="q-num"><i class="fas fa-question-circle" style="color:#1ecbe1;"></i> Q56</div>
+    <div class="question-text">A 2-year-old child with acute watery diarrhea is assessed for dehydration. The child is thirsty, has slightly sunken eyes, decreased urine output, and a heart rate of 140 beats per minute. The child drinks eagerly when offered fluids. Which of the following is the most appropriate plan for rehydration?</div>
+    <div class="options">
+        <div class="option" data-opt="0">A. Intravenous normal saline 20 mL/kg bolus</div>
+        <div class="option" data-opt="1">B. Clear fluids (water, juice, soda) as tolerated</div>
+        <div class="option" data-opt="2">C. Oral rehydration solution (ORS) 50 mL/kg over 4 hours</div>
+        <div class="option" data-opt="3">D. Oral rehydration solution (ORS) 75 mL/kg over 4 hours with frequent small sips</div>
+        <div class="option" data-opt="4">E. No fluids for 24 hours to allow bowel rest</div>
+    </div>
+    <div class="explanation-box">
+        <div class="exp-title"><i class="fas fa-lightbulb"></i> Explanation</div>
+        This child has moderate dehydration (5-10 percent loss). WHO/UNICEF guidelines recommend 75 mL/kg of ORS over 4 hours. The child can be rehydrated orally if there is no severe dehydration or inability to drink. IV fluids are reserved for severe dehydration or failed oral rehydration.
+    </div>
+</div>
+
+<!-- QUESTION 57 (Pediatrics: Celiac Disease - IgA Deficiency) -->
+<div class="mcq-card" data-id="57" data-correct="2">
+    <div class="q-num"><i class="fas fa-question-circle" style="color:#1ecbe1;"></i> Q57</div>
+    <div class="question-text">A 6-year-old child with selective IgA deficiency undergoes screening for celiac disease due to short stature. Which of the following is the most appropriate serologic test for celiac disease screening in a patient with known IgA deficiency?</div>
+    <div class="options">
+        <div class="option" data-opt="0">A. Anti-tissue transglutaminase (anti-tTG) IgA antibodies</div>
+        <div class="option" data-opt="1">B. Anti-endomysial (EMA) IgA antibodies</div>
+        <div class="option" data-opt="2">C. Anti-tissue transglutaminase (anti-tTG) IgG antibodies</div>
+        <div class="option" data-opt="3">D. Anti-deamidated gliadin peptide (DGP) IgA antibodies</div>
+        <div class="option" data-opt="4">E. Total serum IgA level</div>
+    </div>
+    <div class="explanation-box">
+        <div class="exp-title"><i class="fas fa-lightbulb"></i> Explanation</div>
+        In patients with IgA deficiency, IgA-based celiac antibody tests (anti-tTG IgA, EMA IgA) will be falsely negative. IgG-based tests, particularly anti-tTG IgG or DGP IgG, should be used for screening. Total IgA level should always be measured to rule out deficiency.
+    </div>
+</div>
+
+<!-- QUESTION 58 (Pediatrics: Acute Hepatitis A - Vaccine Schedule Catch-up) -->
+<div class="mcq-card" data-id="58" data-correct="0">
+    <div class="q-num"><i class="fas fa-question-circle" style="color:#1ecbe1;"></i> Q58</div>
+    <div class="question-text">A 10-year-old child has never received hepatitis A vaccine. The family is planning a trip to a country with high hepatitis A endemicity in 3 weeks. Which of the following is the most appropriate vaccination strategy?</div>
+    <div class="options">
+        <div class="option" data-opt="0">A. Administer a single dose of hepatitis A vaccine now; a second dose is not required for travel protection</div>
+        <div class="option" data-opt="1">B. Hepatitis A vaccine is not effective within 3 weeks; give immune globulin instead</div>
+        <div class="option" data-opt="2">C. Two doses of hepatitis A vaccine given 2 weeks apart</div>
+        <div class="option" data-opt="3">D. Immune globulin alone, as vaccine takes 4 weeks to provide protection</div>
+        <div class="option" data-opt="4">E. No intervention needed; children are less susceptible to hepatitis A</div>
+    </div>
+    <div class="explanation-box">
+        <div class="exp-title"><i class="fas fa-lightbulb"></i> Explanation</div>
+        A single dose of hepatitis A vaccine provides protective antibody levels in over 95 percent of individuals within 4 weeks. For travelers leaving in less than 4 weeks, a single dose is still recommended and provides substantial protection. The second dose (booster) is given 6-12 months later for long-term immunity.
+    </div>
+</div>
+
+<!-- QUESTION 59 (Pediatrics: Infectious Diarrhea - Antibiotic-Associated Diarrhea Prevention) -->
+<div class="mcq-card" data-id="59" data-correct="3">
+    <div class="q-num"><i class="fas fa-question-circle" style="color:#1ecbe1;"></i> Q59</div>
+    <div class="question-text">A 5-year-old child is prescribed a 10-day course of amoxicillin for acute otitis media. The parents ask how to prevent antibiotic-associated diarrhea. Which of the following interventions has the strongest evidence for preventing antibiotic-associated diarrhea in children?</div>
+    <div class="options">
+        <div class="option" data-opt="0">A. Drinking probiotic-enriched yogurt daily</div>
+        <div class="option" data-opt="1">B. Taking oral metronidazole prophylactically</div>
+        <div class="option" data-opt="2">C. Avoiding dairy products during antibiotic therapy</div>
+        <div class="option" data-opt="3">D. Probiotic supplementation (Lactobacillus rhamnosus GG or Saccharomyces boulardii)</div>
+        <div class="option" data-opt="4">E. Taking oral vancomycin prophylactically</div>
+    </div>
+    <div class="explanation-box">
+        <div class="exp-title"><i class="fas fa-lightbulb"></i> Explanation</div>
+        Probiotics, particularly Lactobacillus rhamnosus GG and Saccharomyces boulardii, have moderate evidence for preventing antibiotic-associated diarrhea in children. Routine antibiotic prophylaxis against C. difficile is not recommended. Probiotics are generally safe in immunocompetent children.
+    </div>
+</div>
+
+<!-- QUESTION 60 (Pediatrics: Celiac Disease - Dental Enamel Defects) -->
+<div class="mcq-card" data-id="60" data-correct="4">
+    <div class="q-num"><i class="fas fa-question-circle" style="color:#1ecbe1;"></i> Q60</div>
+    <div class="question-text">A 12-year-old child with celiac disease who has been non-adherent to a gluten-free diet presents for routine dental examination. The dentist notices permanent tooth discoloration with horizontal grooves and pitting enamel defects. Which of the following best describes the typical dental findings in celiac disease?</div>
+    <div class="options">
+        <div class="option" data-opt="0">A. Generalized enamel hypoplasia affecting all teeth equally</div>
+        <div class="option" data-opt="1">B. Caries in the absence of enamel defects</div>
+        <div class="option" data-opt="2">C. Discoloration limited to primary teeth only</div>
+        <div class="option" data-opt="3">D. Increased risk of periodontal disease</div>
+        <div class="option" data-opt="4">E. Symmetrical enamel defects affecting permanent dentition (incisors and molars), including pitting, grooving, and discoloration</div>
+    </div>
+    <div class="explanation-box">
+        <div class="exp-title"><i class="fas fa-lightbulb"></i> Explanation</div>
+        Celiac disease causes symmetrical enamel defects in permanent dentition, affecting incisors and molars. Defects include pitting, grooving, and discoloration (cream, yellow, or brown). These occur due to hypocalcemia during odontogenesis. Unlike primary teeth, permanent teeth are more severely affected.
+    </div>
+</div>
+
+<!-- QUESTION 61 (Pediatrics: Hereditary Hyperbilirubinemia - Dubin-Johnson Prognosis) -->
+<div class="mcq-card" data-id="61" data-correct="2">
+    <div class="q-num"><i class="fas fa-question-circle" style="color:#1ecbe1;"></i> Q61</div>
+    <div class="question-text">A 16-year-old male is diagnosed with Dubin-Johnson syndrome after evaluation for persistent conjugated hyperbilirubinemia. His parents ask about long-term prognosis. Which of the following statements regarding Dubin-Johnson syndrome is most accurate?</div>
+    <div class="options">
+        <div class="option" data-opt="0">A. It progresses to cirrhosis in most patients</div>
+        <div class="option" data-opt="1">B. It is associated with increased risk of hepatocellular carcinoma</div>
+        <div class="option" data-opt="2">C. It is a benign condition with normal life expectancy and no treatment needed</div>
+        <div class="option" data-opt="3">D. It requires lifelong treatment with ursodeoxycholic acid</div>
+        <div class="option" data-opt="4">E. It is an X-linked disorder that only affects males</div>
+    </div>
+    <div class="explanation-box">
+        <div class="exp-title"><i class="fas fa-lightbulb"></i> Explanation</div>
+        Dubin-Johnson syndrome is a benign autosomal recessive disorder with no effect on life expectancy or liver function. No treatment is required, and the conjugated hyperbilirubinemia is asymptomatic. The dark liver pigmentation does not cause liver dysfunction or increase cancer risk.
+    </div>
+</div>
+
+<!-- QUESTION 62 (Pediatrics: Acute Hepatitis A - Laboratory Diagnosis) -->
+<div class="mcq-card" data-id="62" data-correct="1">
+    <div class="q-num"><i class="fas fa-question-circle" style="color:#1ecbe1;"></i> Q62</div>
+    <div class="question-text">A 5-year-old child presents with jaundice and dark urine. Laboratory studies show AST 950 U/L, ALT 1200 U/L, and total bilirubin 5.8 mg/dL. Which of the following serologic patterns confirms acute hepatitis A infection in the early icteric phase?</div>
+    <div class="options">
+        <div class="option" data-opt="0">A. Positive IgG anti-HAV; negative IgM anti-HAV</div>
+        <div class="option" data-opt="1">B. Positive IgM anti-HAV; negative or positive IgG anti-HAV</div>
+        <div class="option" data-opt="2">C. Positive HBsAg and IgM anti-HBc</div>
+        <div class="option" data-opt="3">D. Positive HCV RNA; negative anti-HCV</div>
+        <div class="option" data-opt="4">E. Positive anti-HAV total; negative IgM anti-HAV</div>
+    </div>
+    <div class="explanation-box">
+        <div class="exp-title"><i class="fas fa-lightbulb"></i> Explanation</div>
+        IgM anti-HAV appears at the onset of symptoms and indicates acute hepatitis A. It remains detectable for 3-6 months. IgG anti-HAV appears during convalescence and persists for life, indicating past infection or vaccination. A positive IgM confirms acute infection regardless of IgG status.
+    </div>
+</div>
+
+<!-- QUESTION 63 (Pediatrics: Infectious Diarrhea - E. coli O157:H7 Long-term Complications) -->
+<div class="mcq-card" data-id="63" data-correct="0">
+    <div class="q-num"><i class="fas fa-question-circle" style="color:#1ecbe1;"></i> Q63</div>
+    <div class="question-text">A 5-year-old child developed hemolytic uremic syndrome (HUS) following E. coli O157:H7 infection. Which of the following is a recognized long-term complication in children who survive HUS?</div>
+    <div class="options">
+        <div class="option" data-opt="0">A. Chronic kidney disease (hypertension, proteinuria, reduced GFR)</div>
+        <div class="option" data-opt="1">B. Chronic diarrhea and malabsorption</div>
+        <div class="option" data-opt="2">C. Chronic hepatitis and cirrhosis</div>
+        <div class="option" data-opt="3">D. Autoimmune hemolytic anemia</div>
+        <div class="option" data-opt="4">E. Type 1 diabetes mellitus</div>
+    </div>
+    <div class="explanation-box">
+        <div class="exp-title"><i class="fas fa-lightbulb"></i> Explanation</div>
+        Up to 30-50 percent of children with HUS develop long-term renal sequelae, including hypertension, proteinuria, and chronic kidney disease. Complete recovery occurs in the remaining children. Regular long-term follow-up with blood pressure and renal function monitoring is essential.
+    </div>
+</div>
+
+<!-- QUESTION 64 (Pediatrics: Lactase Deficiency - Dietary Management) -->
+<div class="mcq-card" data-id="64" data-correct="3">
+    <div class="q-num"><i class="fas fa-question-circle" style="color:#1ecbe1;"></i> Q64</div>
+    <div class="question-text">A 10-year-old child is diagnosed with primary lactase deficiency. The child enjoys dairy products and wants to continue consuming them. Which of the following is the most appropriate dietary recommendation?</div>
+    <div class="options">
+        <div class="option" data-opt="0">A. Complete elimination of all dairy products from the diet</div>
+        <div class="option" data-opt="1">B. Unrestricted dairy consumption with antidiarrheal medication</div>
+        <div class="option" data-opt="2">C. Goat's milk as a lactose-free alternative to cow's milk</div>
+        <div class="option" data-opt="3">D. Lactose-reduced dairy products, lactase enzyme supplements, or small portions of dairy with meals</div>
+        <div class="option" data-opt="4">E. Only fermented dairy products like yogurt, which contain no lactose</div>
+    </div>
+    <div class="explanation-box">
+        <div class="exp-title"><i class="fas fa-lightbulb"></i> Explanation</div>
+        Many individuals with lactase deficiency can tolerate small amounts of lactose (e.g., 6-12 g per meal, equivalent to 1 cup of milk). Hard cheeses and yogurt (which contain less lactose) are often better tolerated. Lactase enzyme supplements can be taken with dairy-containing meals.
+    </div>
+</div>
+
+<!-- QUESTION 65 (Pediatrics: Celiac Disease - Non-Responsive) -->
+<div class="mcq-card" data-id="65" data-correct="1">
+    <div class="q-num"><i class="fas fa-question-circle" style="color:#1ecbe1;"></i> Q65</div>
+    <div class="question-text">A 10-year-old child with celiac disease continues to have intermittent diarrhea and poor weight gain despite 12 months on a strict gluten-free diet. Which of the following is the most common cause of persistent symptoms in a child with known celiac disease who reports strict dietary adherence?</div>
+    <div class="options">
+        <div class="option" data-opt="0">A. Refractory celiac disease</div>
+        <div class="option" data-opt="1">B. Inadvertent gluten ingestion from hidden sources or cross-contamination</div>
+        <div class="option" data-opt="2">C. Development of ulcerative colitis</div>
+        <div class="option" data-opt="3">D. Pancreatic insufficiency</div>
+        <div class="option" data-opt="4">E. Small intestinal bacterial overgrowth (SIBO)</div>
+    </div>
+    <div class="explanation-box">
+        <div class="exp-title"><i class="fas fa-lightbulb"></i> Explanation</div>
+        The most common cause of persistent symptoms in celiac disease is ongoing gluten exposure, often from hidden sources (processed foods, cross-contamination, medications, or eating out). A dietary review by a specialized dietitian is essential before diagnosing refractory celiac disease.
+    </div>
+</div>
+
+<!-- QUESTION 66 (Pediatrics: Acute Hepatitis A - Prophylaxis for Contacts) -->
+<div class="mcq-card" data-id="66" data-correct="2">
+    <div class="q-num"><i class="fas fa-question-circle" style="color:#1ecbe1;"></i> Q66</div>
+    <div class="question-text">A 4-year-old child in a daycare center is diagnosed with acute hepatitis A. Which of the following groups of contacts should receive post-exposure prophylaxis?</div>
+    <div class="options">
+        <div class="option" data-opt="0">A. Only family members living in the same household</div>
+        <div class="option" data-opt="1">B. All children and staff regardless of symptoms</div>
+        <div class="option" data-opt="2">C. All previously unvaccinated children and staff in the same classroom, plus household contacts</div>
+        <div class="option" data-opt="3">D. Only immunocompromised contacts and pregnant women</div>
+        <div class="option" data-opt="4">E. No prophylaxis; hepatitis A is benign in children</div>
+    </div>
+    <div class="explanation-box">
+        <div class="exp-title"><i class="fas fa-lightbulb"></i> Explanation</div>
+        In daycare outbreaks, post-exposure prophylaxis (vaccine or immune globulin) is recommended for all previously unvaccinated children and staff in the affected classroom, as well as household contacts. Prophylaxis within 14 days of last exposure can prevent or attenuate infection.
+    </div>
+</div>
+
+<!-- QUESTION 67 (Pediatrics: Hereditary Hyperbilirubinemia - Rotor vs Dubin-Johnson) -->
+<div class="mcq-card" data-id="67" data-correct="0">
+    <div class="q-num"><i class="fas fa-question-circle" style="color:#1ecbe1;"></i> Q67</div>
+    <div class="question-text">A 20-year-old college student is found to have conjugated hyperbilirubinemia on routine laboratory testing. The student is asymptomatic with otherwise normal liver enzymes. Which of the following findings on urinary coproporphyrin analysis would distinguish Rotor syndrome from Dubin-Johnson syndrome?</div>
+    <div class="options">
+        <div class="option" data-opt="0">A. Rotor syndrome: elevated total coproporphyrins with >80 percent coproporphyrin I; Dubin-Johnson: elevated total with >80 percent coproporphyrin I as well (similar pattern)</div>
+        <div class="option" data-opt="1">B. Rotor syndrome: normal coproporphyrins; Dubin-Johnson: elevated coproporphyrins</div>
+        <div class="option" data-opt="2">C. Rotor syndrome: elevated total coproporphyrins with >80 percent coproporphyrin III; Dubin-Johnson: elevated total with >80 percent coproporphyrin I</div>
+        <div class="option" data-opt="3">D. Rotor syndrome: elevated total coproporphyrins with approximately 50 percent coproporphyrin I and 50 percent III; Dubin-Johnson: normal pattern</div>
+        <div class="option" data-opt="4">E. Both syndromes have identical urinary coproporphyrin patterns; liver biopsy is required for distinction</div>
+    </div>
+    <div class="explanation-box">
+        <div class="exp-title"><i class="fas fa-lightbulb"></i> Explanation</div>
+        Both Rotor and Dubin-Johnson syndromes show elevated total urinary coproporphyrins with >80 percent coproporphyrin I. However, in Rotor syndrome, the total excretion is higher, and the liver biopsy is normal (no black pigment). In Dubin-Johnson, the liver has grossly visible black pigment.
+    </div>
+</div>
+
+<!-- QUESTION 68 (Pediatrics: Infectious Diarrhea - Traveler's Diarrhea Prevention) -->
+<div class="mcq-card" data-id="68" data-correct="1">
+    <div class="q-num"><i class="fas fa-question-circle" style="color:#1ecbe1;"></i> Q68</div>
+    <div class="question-text">A family is planning a 2-week trip to a resource-limited country with high-risk for traveler's diarrhea. The parents ask about prevention strategies for their 6-year-old child. Which of the following is the most effective preventive measure for traveler's diarrhea in children?</div>
+    <div class="options">
+        <div class="option" data-opt="0">A. Daily prophylactic antibiotics (azithromycin) throughout the trip</div>
+        <div class="option" data-opt="1">B. Careful food and water precautions (boil water, avoid raw foods, eat only cooked hot foods)</div>
+        <div class="option" data-opt="2">C. Bismuth subsalicylate prophylaxis (Pepto-Bismol)</div>
+        <div class="option" data-opt="3">D. Probiotic prophylaxis (Lactobacillus GG)</div>
+        <div class="option" data-opt="4">E. Rotavirus vaccine before travel</div>
+    </div>
+    <div class="explanation-box">
+        <div class="exp-title"><i class="fas fa-lightbulb"></i> Explanation</div>
+        The most effective prevention of traveler's diarrhea is careful food and water hygiene. However, even with perfect precautions, some risk remains. Prophylactic antibiotics are not recommended for children due to resistance and side effects. Bismuth subsalicylate is not recommended in children due to Reye syndrome risk.
+    </div>
+</div>
+
+<!-- QUESTION 69 (Pediatrics: Celiac Disease - Autoimmune Polyglandular Syndrome) -->
+<div class="mcq-card" data-id="69" data-correct="3">
+    <div class="q-num"><i class="fas fa-question-circle" style="color:#1ecbe1;"></i> Q69</div>
+    <div class="question-text">An 8-year-old child with type 1 diabetes and autoimmune thyroiditis is found to have positive anti-tissue transglutaminase antibodies. Which of the following conditions describes the presence of three autoimmune disorders (type 1 diabetes, autoimmune thyroiditis, and celiac disease) in the same patient?</div>
+    <div class="options">
+        <div class="option" data-opt="0">A. Multiple endocrine neoplasia type 1</div>
+        <div class="option" data-opt="1">B. Autoimmune polyglandular syndrome type 1 (APS-1)</div>
+        <div class="option" data-opt="2">C. Autoimmune polyglandular syndrome type 2 (APS-2) with celiac disease</div>
+        <div class="option" data-opt="3">D. Autoimmune polyglandular syndrome type 3 (APS-3) with celiac disease</div>
+        <div class="option" data-opt="4">E. Common variable immunodeficiency with autoimmune manifestations</div>
+    </div>
+    <div class="explanation-box">
+        <div class="exp-title"><i class="fas fa-lightbulb"></i> Explanation</div>
+        APS-3 is defined by autoimmune thyroiditis with other autoimmune diseases (excluding Addison's and hypoparathyroidism). The combination of type 1 diabetes, autoimmune thyroiditis, and celiac disease is an example of APS-3. APS-2 includes Addison's plus autoimmune thyroiditis or type 1 diabetes.
+    </div>
+</div>
+
+<!-- QUESTION 70 (Pediatrics: Acute Hepatitis A - Pregnancy and HAV) -->
+<div class="mcq-card" data-id="70" data-correct="2">
+    <div class="q-num"><i class="fas fa-question-circle" style="color:#1ecbe1;"></i> Q70</div>
+    <div class="question-text">A pregnant woman (28 weeks gestation) is exposed to hepatitis A virus through an infected family member. She is not previously vaccinated. Which of the following is the most appropriate post-exposure prophylaxis for this patient?</div>
+    <div class="options">
+        <div class="option" data-opt="0">A. No prophylaxis; hepatitis A is benign in pregnancy</div>
+        <div class="option" data-opt="1">B. Hepatitis A vaccine alone (contraindicated in pregnancy)</div>
+        <div class="option" data-opt="2">C. Immune globulin (IG) 0.02 mL/kg intramuscularly</div>
+        <div class="option" data-opt="3">D. Both hepatitis A vaccine and immune globulin</div>
+        <div class="option" data-opt="4">E. Oral antiviral prophylaxis with ribavirin</div>
+    </div>
+    <div class="explanation-box">
+        <div class="exp-title"><i class="fas fa-lightbulb"></i> Explanation</div>
+        Immune globulin is safe and effective for post-exposure prophylaxis in pregnant women. Hepatitis A vaccine is not contraindicated in pregnancy, but IG is preferred for immediate protection. Hepatitis A infection during pregnancy can be severe, especially in the third trimester.
+    </div>
+</div>
+
+<!-- QUESTION 71 (Pediatrics: Infectious Diarrhea - Viral vs Bacterial Distinction) -->
+<div class="mcq-card" data-id="71" data-correct="0">
+    <div class="q-num"><i class="fas fa-question-circle" style="color:#1ecbe1;"></i> Q71</div>
+    <div class="question-text">A 3-year-old child presents with acute diarrhea. Which of the following clinical features is most suggestive of bacterial rather than viral gastroenteritis?</div>
+    <div class="options">
+        <div class="option" data-opt="0">A. Bloody diarrhea, high fever (>39°C), and severe abdominal pain</div>
+        <div class="option" data-opt="1">B. Watery diarrhea with vomiting</div>
+        <div class="option" data-opt="2">C. Low-grade fever and mild abdominal cramps</div>
+        <div class="option" data-opt="3">D. Diarrhea preceded by vomiting</div>
+        <div class="option" data-opt="4">E. Diarrhea lasting less than 3 days</div>
+    </div>
+    <div class="explanation-box">
+        <div class="exp-title"><i class="fas fa-lightbulb"></i> Explanation</div>
+        Bacterial gastroenteritis typically presents with bloody diarrhea (dysentery), high fever, tenesmus, and severe abdominal pain. Viral gastroenteritis usually presents with watery diarrhea, vomiting (prominent with norovirus and rotavirus), and low-grade fever. However, overlap exists, and stool culture is needed for confirmation.
+    </div>
+</div>
+
+<!-- QUESTION 72 (Pediatrics: Celiac Disease - Follow-up Monitoring) -->
+<div class="mcq-card" data-id="72" data-correct="3">
+    <div class="q-num"><i class="fas fa-question-circle" style="color:#1ecbe1;"></i> Q72</div>
+    <div class="question-text">A child was diagnosed with celiac disease 1 year ago and has been on a strict gluten-free diet. Which of the following is the most appropriate method to monitor dietary adherence and mucosal healing?</div>
+    <div class="options">
+        <div class="option" data-opt="0">A. Repeat small bowel biopsy every 2 years</div>
+        <div class="option" data-opt="1">B. Serial anti-tissue transglutaminase (anti-tTG) IgG antibodies</div>
+        <div class="option" data-opt="2">C. Improvement in symptoms alone is sufficient</div>
+        <div class="option" data-opt="3">D. Serial anti-tissue transglutaminase (anti-tTG) IgA antibodies (normalization indicates good adherence)</div>
+        <div class="option" data-opt="4">E. Capsule endoscopy</div>
+    </div>
+    <div class="explanation-box">
+        <div class="exp-title"><i class="fas fa-lightbulb"></i> Explanation</div>
+        Anti-tTG IgA antibodies normalize within 6-12 months of starting a gluten-free diet if adherence is good. Rising antibody levels suggest dietary lapses. Repeat biopsy is not routinely recommended unless there is no clinical or serologic improvement despite reported adherence.
+    </div>
+</div>
+
+<!-- QUESTION 73 (Pediatrics: Hereditary Hyperbilirubinemia - Gilbert Syndrome Exacerbation) -->
+<div class="mcq-card" data-id="73" data-correct="4">
+    <div class="q-num"><i class="fas fa-question-circle" style="color:#1ecbe1;"></i> Q73</div>
+    <div class="question-text">A 17-year-old boy with known Gilbert syndrome presents with jaundice after a 24-hour fast for religious reasons. Total bilirubin is 4.5 mg/dL with direct fraction 0.4 mg/dL. Which of the following factors can exacerbate unconjugated hyperbilirubinemia in Gilbert syndrome?</div>
+    <div class="options">
+        <div class="option" data-opt="0">A. Alcohol consumption</div>
+        <div class="option" data-opt="1">B. Strenuous exercise</div>
+        <div class="option" data-opt="2">C. Intercurrent illness (infections)</div>
+        <div class="option" data-opt="3">D. Pregnancy</div>
+        <div class="option" data-opt="4">E. Fasting, stress, illness, and certain medications (e.g., atazanavir, indinavir)</div>
+    </div>
+    <div class="explanation-box">
+        <div class="exp-title"><i class="fas fa-lightbulb"></i> Explanation</div>
+        In Gilbert syndrome, unconjugated bilirubin levels increase during fasting, caloric restriction, dehydration, stress, intercurrent illness, and with certain medications (protease inhibitors like atazanavir). The mechanism is reduced UGT1A1 activity. Levels typically return to baseline with resumption of normal intake.
+    </div>
+</div>
+
+<!-- QUESTION 74 (Pediatrics: Acute Hepatitis A - Fulminant Treatment) -->
+<div class="mcq-card" data-id="74" data-correct="2">
+    <div class="q-num"><i class="fas fa-question-circle" style="color:#1ecbe1;"></i> Q74</div>
+    <div class="question-text">A 7-year-old child with acute hepatitis A develops fulminant liver failure with INR 4.5, encephalopathy, and hypoglycemia. Which of the following is the most appropriate next step in management?</div>
+    <div class="options">
+        <div class="option" data-opt="0">A. Intravenous ribavirin for 14 days</div>
+        <div class="option" data-opt="1">B. Intravenous corticosteroids (methylprednisolone)</div>
+        <div class="option" data-opt="2">C. Transfer to a liver transplant center for evaluation</div>
+        <div class="option" data-opt="3">D. Plasmapheresis and high-dose immune globulin</div>
+        <div class="option" data-opt="4">E. Oral N-acetylcysteine</div>
+    </div>
+    <div class="explanation-box">
+        <div class="exp-title"><i class="fas fa-lightbulb"></i> Explanation</div>
+       Fulminant hepatic failure from hepatitis A has a high mortality rate. There is no specific antiviral therapy for HAV. Liver transplantation is life-saving for select patients with acute liver failure. Patients should be transferred immediately to a transplant center for evaluation. N-acetylcysteine may be used but does not replace transplantation.
+    </div>
+</div>
+
+<!-- QUESTION 75 (Pediatrics: Celiac Disease - Osteoporosis Treatment Failure) -->
+<div class="mcq-card" data-id="75" data-correct="0">
+    <div class="q-num"><i class="fas fa-question-circle" style="color:#1ecbe1;"></i> Q75</div>
+    <div class="question-text">A 16-year-old adolescent with celiac disease has persistent osteoporosis (Z-score -2.8) despite 4 years of strict gluten-free diet and adequate calcium/vitamin D supplementation. Which of the following is the most appropriate next step in management?</div>
+    <div class="options">
+        <div class="option" data-opt="0">A. Assess dietary adherence with repeat anti-tTG antibodies and dietitian review</div>
+        <div class="option" data-opt="1">B. Start oral bisphosphonate (alendronate) therapy</div>
+        <div class="option" data-opt="2">C. Start teriparatide (PTH analogue)</div>
+        <div class="option" data-opt="3">D. Recombinant human growth hormone therapy</div>
+        <div class="option" data-opt="4">E. Calcitonin nasal spray</div>
+    </div>
+    <div class="explanation-box">
+        <div class="exp-title"><i class="fas fa-lightbulb"></i> Explanation</div>
+        Before considering pharmacologic therapy for osteoporosis in celiac disease, ongoing gluten exposure must be excluded. The most common cause of persistent low bone density is continued inadvertent gluten ingestion. Anti-tTG antibodies should be checked; if elevated, dietary adherence needs reassessment.
+    </div>
+</div>
+<!-- QUESTION 76 (Family Medicine: Enteric Infections - Red Flags) -->
+<div class="mcq-card" data-id="76" data-correct="3">
+    <div class="q-num"><i class="fas fa-question-circle" style="color:#1ecbe1;"></i> Q76</div>
+    <div class="question-text">A 45-year-old patient presents to a family medicine clinic with acute diarrhea for 3 days. Which of the following findings is considered a red flag that warrants immediate referral for further evaluation rather than symptomatic management in the primary care setting?</div>
+    <div class="options">
+        <div class="option" data-opt="0">A. Watery diarrhea without blood</div>
+        <div class="option" data-opt="1">B. Low-grade fever (38.0°C)</div>
+        <div class="option" data-opt="2">C. Diarrhea lasting less than 72 hours</div>
+        <div class="option" data-opt="3">D. Bloody diarrhea with severe abdominal pain and high fever (>38.5°C)</div>
+        <div class="option" data-opt="4">E. Diarrhea following a known dietary indiscretion</div>
+    </div>
+    <div class="explanation-box">
+        <div class="exp-title"><i class="fas fa-lightbulb"></i> Explanation</div>
+        Red flags in acute diarrhea include bloody stools, high fever (>38.5°C), severe abdominal pain, signs of severe dehydration, symptoms lasting more than 7 days, or recent hospitalization/antibiotic use. These warrant further evaluation including stool culture and possible specialist referral.
+    </div>
+</div>
+
+<!-- QUESTION 77 (Family Medicine: Acute Hepatitis - Management in Family Practice) -->
+<div class="mcq-card" data-id="77" data-correct="1">
+    <div class="q-num"><i class="fas fa-question-circle" style="color:#1ecbe1;"></i> Q77</div>
+    <div class="question-text">A 32-year-old otherwise healthy patient presents to a family medicine clinic with acute hepatitis A. The patient has jaundice, fatigue, and nausea. Which of the following is the most appropriate initial management in the family practice setting?</div>
+    <div class="options">
+        <div class="option" data-opt="0">A. Hospitalization for intravenous antiviral therapy</div>
+        <div class="option" data-opt="1">B. Supportive care with hydration, rest, and monitoring of liver function and coagulation</div>
+        <div class="option" data-opt="2">C. Oral prednisolone for 4 weeks to reduce inflammation</div>
+        <div class="option" data-opt="3">D. Ursodeoxycholic acid to prevent cholestasis</div>
+        <div class="option" data-opt="4">E. Immediate referral to gastroenterology for liver biopsy</div>
+    </div>
+    <div class="explanation-box">
+        <div class="exp-title"><i class="fas fa-lightbulb"></i> Explanation</div>
+        Most patients with acute hepatitis A can be managed in the outpatient setting with supportive care (rest, hydration, nutrition). Hospitalization is indicated for severe nausea/vomiting preventing oral intake, coagulopathy (INR >1.5), or signs of hepatic encephalopathy. No specific antiviral therapy exists.
+    </div>
+</div>
+
+<!-- QUESTION 78 (Family Medicine: Chronic Hepatitis - Red Flags for Referral) -->
+<div class="mcq-card" data-id="78" data-correct="2">
+    <div class="q-num"><i class="fas fa-question-circle" style="color:#1ecbe1;"></i> Q78</div>
+    <div class="question-text">A 55-year-old patient with chronic hepatitis B is being followed in a family medicine clinic. Which of the following findings in a patient with chronic hepatitis would prompt immediate referral to a gastroenterologist or hepatologist?</div>
+    <div class="options">
+        <div class="option" data-opt="0">A. ALT 45 U/L (normal <40 U/L)</div>
+        <div class="option" data-opt="1">B. HBV DNA 2000 IU/mL</div>
+        <div class="option" data-opt="2">C. Rising alpha-fetoprotein (AFP) with new liver mass on ultrasound</div>
+        <div class="option" data-opt="3">D. HBeAg positive with normal ALT</div>
+        <div class="option" data-opt="4">E. Platelet count 180,000/mcL</div>
+    </div>
+    <div class="explanation-box">
+        <div class="exp-title"><i class="fas fa-lightbulb"></i> Explanation</div>
+        Rising AFP or a new liver mass on surveillance ultrasound raises concern for hepatocellular carcinoma and requires urgent referral. Other indications for referral include cirrhosis complications, treatment failure, or consideration of antiviral therapy if not already initiated.
+    </div>
+</div>
+
+<!-- QUESTION 79 (Family Medicine: Acute Gastroenteritis - Primary Care Management) -->
+<div class="mcq-card" data-id="79" data-correct="3">
+    <div class="q-num"><i class="fas fa-question-circle" style="color:#1ecbe1;"></i> Q79</div>
+    <div class="question-text">A 25-year-old otherwise healthy patient presents to a family medicine clinic with acute watery diarrhea for 24 hours. The patient has no fever, no blood in stool, and is able to tolerate oral fluids. Which of the following is the most appropriate management in the primary care setting?</div>
+    <div class="options">
+        <div class="option" data-opt="0">A. Prescribe oral ciprofloxacin empirically</div>
+        <div class="option" data-opt="1">B. Prescribe loperamide to stop diarrhea immediately</div>
+        <div class="option" data-opt="2">C. Order stool culture and ova/parasite examination</div>
+        <div class="option" data-opt="3">D. Oral rehydration therapy and symptomatic management with counseling on red flags</div>
+        <div class="option" data-opt="4">E. Refer to emergency department for intravenous fluids</div>
+    </div>
+    <div class="explanation-box">
+        <div class="exp-title"><i class="fas fa-lightbulb"></i> Explanation</div>
+        In a healthy patient with mild, acute watery diarrhea without red flags, the mainstay of management is oral rehydration and symptomatic care. Empiric antibiotics are not indicated. Stool studies are reserved for patients with severe symptoms, bloody diarrhea, or risk factors for severe disease.
+    </div>
+</div>
+
+<!-- QUESTION 80 (Family Medicine: Hepatitis B - Screening Recommendations) -->
+<div class="mcq-card" data-id="80" data-correct="0">
+    <div class="q-num"><i class="fas fa-question-circle" style="color:#1ecbe1;"></i> Q80</div>
+    <div class="question-text">A 28-year-old pregnant woman presents for routine prenatal care. She has no known history of liver disease. Which of the following is the most appropriate screening recommendation for hepatitis B in pregnancy?</div>
+    <div class="options">
+        <div class="option" data-opt="0">A. Screen all pregnant women for HBsAg during the first trimester regardless of risk factors</div>
+        <div class="option" data-opt="1">B. Screen only if there is a history of intravenous drug use</div>
+        <div class="option" data-opt="2">C. Screen only if elevated liver enzymes are detected</div>
+        <div class="option" data-opt="3">D. No screening is needed; vaccinate all newborns at birth</div>
+        <div class="option" data-opt="4">E. Screen only in the third trimester</div>
+    </div>
+    <div class="explanation-box">
+        <div class="exp-title"><i class="fas fa-lightbulb"></i> Explanation</div>
+        Universal screening for hepatitis B surface antigen (HBsAg) is recommended for all pregnant women at the first prenatal visit, regardless of risk factors. This allows for identification of infected mothers to provide immunoprophylaxis to the newborn (hepatitis B vaccine and HBIG within 12 hours of birth).
+    </div>
+</div>
+
+<!-- QUESTION 81 (Family Medicine: Chronic Hepatitis - Management in Family Practice) -->
+<div class="mcq-card" data-id="81" data-correct="2">
+    <div class="q-num"><i class="fas fa-question-circle" style="color:#1ecbe1;"></i> Q81</div>
+    <div class="question-text">A 40-year-old patient with chronic hepatitis B has normal ALT, HBV DNA <2000 IU/mL, and no evidence of cirrhosis on elastography. Which of the following is the most appropriate management in the family medicine setting?</div>
+    <div class="options">
+        <div class="option" data-opt="0">A. Start entecavir immediately</div>
+        <div class="option" data-opt="1">B. Start pegylated interferon</div>
+        <div class="option" data-opt="2">C. Monitor ALT, HBV DNA, and liver imaging every 6-12 months</div>
+        <div class="option" data-opt="3">D. Refer immediately for liver transplantation evaluation</div>
+        <div class="option" data-opt="4">E. No further follow-up needed</div>
+    </div>
+    <div class="explanation-box">
+        <div class="exp-title"><i class="fas fa-lightbulb"></i> Explanation</div>
+        Inactive chronic hepatitis B carriers (normal ALT, low HBV DNA, no cirrhosis) do not require antiviral therapy but need regular monitoring (every 6-12 months) for disease reactivation and HCC surveillance. Antiviral therapy is indicated for active hepatitis (elevated ALT and high HBV DNA) or cirrhosis.
+    </div>
+</div>
+
+<!-- QUESTION 82 (Family Medicine: Salmonella Gastroenteritis - Outbreak Management) -->
+<div class="mcq-card" data-id="82" data-correct="3">
+    <div class="q-num"><i class="fas fa-question-circle" style="color:#1ecbe1;"></i> Q82</div>
+    <div class="question-text">A family medicine physician sees multiple patients from the same community who developed acute gastroenteritis after attending a wedding reception. Stool cultures grow Salmonella enteritidis. Which of the following public health actions is most appropriate?</div>
+    <div class="options">
+        <div class="option" data-opt="0">A. Treat all asymptomatic contacts with prophylactic antibiotics</div>
+        <div class="option" data-opt="1">B. No action is needed as Salmonella is self-limited</div>
+        <div class="option" data-opt="2">C. Prescribe antibiotics for all affected individuals regardless of severity</div>
+        <div class="option" data-opt="3">D. Report the outbreak to the local health department for investigation of the common food source</div>
+        <div class="option" data-opt="4">E. Isolate all affected individuals at home for 6 weeks</div>
+    </div>
+    <div class="explanation-box">
+        <div class="exp-title"><i class="fas fa-lightbulb"></i> Explanation</div>
+        Outbreaks of foodborne illness (especially Salmonella) must be reported to the local health department to identify and eliminate the contaminated food source, prevent further cases, and conduct epidemiological investigation. Antibiotics are not routinely indicated for uncomplicated cases.
+    </div>
+</div>
+
+<!-- QUESTION 83 (Family Medicine: Chronic Hepatitis C - Referral Indications) -->
+<div class="mcq-card" data-id="83" data-correct="0">
+    <div class="q-num"><i class="fas fa-question-circle" style="color:#1ecbe1;"></i> Q83</div>
+    <div class="question-text">A 55-year-old patient is found to have positive hepatitis C antibody on routine screening. The patient has no symptoms and normal ALT. Which of the following is the most appropriate next step in the family medicine setting before referral?</div>
+    <div class="options">
+        <div class="option" data-opt="0">A. Order HCV RNA PCR to confirm active infection</div>
+        <div class="option" data-opt="1">B. Start sofosbuvir/velpatasvir immediately</div>
+        <div class="option" data-opt="2">C. Refer directly to hepatology without further testing</div>
+        <div class="option" data-opt="3">D. Repeat HCV antibody in 3 months</div>
+        <div class="option" data-opt="4">E. Check liver panel and complete blood count only</div>
+    </div>
+    <div class="explanation-box">
+        <div class="exp-title"><i class="fas fa-lightbulb"></i> Explanation</div>
+        A positive HCV antibody requires confirmation with HCV RNA PCR to distinguish between past resolved infection (RNA negative) and active chronic infection (RNA positive). If RNA is positive, the patient should be referred to a specialist for direct-acting antiviral therapy.
+    </div>
+</div>
+
+<!-- QUESTION 84 (Family Medicine: Acute Gastroenteritis - Prevention) -->
+<div class="mcq-card" data-id="84" data-correct="2">
+    <div class="q-num"><i class="fas fa-question-circle" style="color:#1ecbe1;"></i> Q84</div>
+    <div class="question-text">A family medicine physician is counseling a family about preventing the spread of acute gastroenteritis within the household. Which of the following is the single most effective measure to prevent transmission of viral gastroenteritis in the household setting?</div>
+    <div class="options">
+        <div class="option" data-opt="0">A. Wearing masks in the house</div>
+        <div class="option" data-opt="1">B. Isolating the ill person in a separate room</div>
+        <div class="option" data-opt="2">C. Frequent handwashing with soap and water (alcohol-based hand sanitizers are less effective against norovirus)</div>
+        <div class="option" data-opt="3">D. Disinfecting all surfaces with alcohol wipes</div>
+        <div class="option" data-opt="4">E. Prophylactic antibiotics for all household contacts</div>
+    </div>
+    <div class="explanation-box">
+        <div class="exp-title"><i class="fas fa-lightbulb"></i> Explanation</div>
+        Hand hygiene is the most effective measure to prevent viral gastroenteritis transmission. However, alcohol-based hand sanitizers are less effective against norovirus; soap and water are preferred. Surfaces should be disinfected with bleach-based cleaners, not alcohol wipes.
+    </div>
+</div>
+
+<!-- QUESTION 85 (Family Medicine: Hepatitis B - Vaccination Schedule) -->
+<div class="mcq-card" data-id="85" data-correct="1">
+    <div class="q-num"><i class="fas fa-question-circle" style="color:#1ecbe1;"></i> Q85</div>
+    <div class="question-text">A 30-year-old healthcare worker has no documented history of hepatitis B vaccination and is found to be HBsAg negative, anti-HBs negative, and anti-HBc negative. Which of the following is the most appropriate hepatitis B vaccination schedule for this individual?</div>
+    <div class="options">
+        <div class="option" data-opt="0">A. Single dose of hepatitis B vaccine</div>
+        <div class="option" data-opt="1">B. Three doses (0, 1, 6 months) with post-vaccination serologic testing 1-2 months after the final dose</div>
+        <div class="option" data-opt="2">C. Two doses (0, 6 months) for adults</div>
+        <div class="option" data-opt="3">D. Four doses (0, 1, 2, 12 months)</div>
+        <div class="option" data-opt="4">E. One dose of recombinant vaccine and one dose of plasma-derived vaccine</div>
+    </div>
+    <div class="explanation-box">
+        <div class="exp-title"><i class="fas fa-lightbulb"></i> Explanation</div>
+        The standard hepatitis B vaccine schedule for adults is three doses at 0, 1, and 6 months. For healthcare workers, post-vaccination anti-HBs testing is recommended 1-2 months after the final dose to confirm seroconversion. Non-responders require revaccination.
+    </div>
+</div>
+
+<!-- QUESTION 86 (Family Medicine: Viral Hepatitis - Screening Recommendations) -->
+<div class="mcq-card" data-id="86" data-correct="3">
+    <div class="q-num"><i class="fas fa-question-circle" style="color:#1ecbe1;"></i> Q86</div>
+    <div class="question-text">A 50-year-old patient with no known risk factors asks about hepatitis screening during a routine physical examination. According to current USPSTF guidelines, which of the following groups should be screened for hepatitis C?</div>
+    <div class="options">
+        <div class="option" data-opt="0">A. All adults regardless of risk factors</div>
+        <div class="option" data-opt="1">B. Only patients with elevated liver enzymes</div>
+        <div class="option" data-opt="2">C. Patients born between 1945-1965 (baby boomers) regardless of risk factors</div>
+        <div class="option" data-opt="3">D. All adults aged 18-79 years (universal one-time screening)</div>
+        <div class="option" data-opt="4">E. No screening needed in asymptomatic patients</div>
+    </div>
+    <div class="explanation-box">
+        <div class="exp-title"><i class="fas fa-lightbulb"></i> Explanation</div>
+        Current CDC and USPSTF guidelines recommend universal one-time hepatitis C screening for all adults aged 18-79 years, regardless of risk factors. This is due to high cure rates with DAAs and the large number of undiagnosed individuals. Previous risk-based screening missed many cases.
+    </div>
+</div>
+
+<!-- QUESTION 87 (Family Medicine: Acute Diarrhea - Antibiotic Indications) -->
+<div class="mcq-card" data-id="87" data-correct="0">
+    <div class="q-num"><i class="fas fa-question-circle" style="color:#1ecbe1;"></i> Q87</div>
+    <div class="question-text">A 35-year-old otherwise healthy patient presents with acute diarrhea for 2 days. The patient has high fever (39.5°C), bloody stools, and severe abdominal pain. Which of the following is the most appropriate management for this patient in the family medicine setting?</div>
+    <div class="options">
+        <div class="option" data-opt="0">A. Stool culture and empiric antibiotics (azithromycin) while awaiting results</div>
+        <div class="option" data-opt="1">B. Oral rehydration alone without antibiotics</div>
+        <div class="option" data-opt="2">C. Antimotility agents (loperamide) to control symptoms</div>
+        <div class="option" data-opt="3">D. Referral to the emergency department for intravenous fluids only</div>
+        <div class="option" data-opt="4">E. No treatment; wait for spontaneous resolution</div>
+    </div>
+    <div class="explanation-box">
+        <div class="exp-title"><i class="fas fa-lightbulb"></i> Explanation</div>
+        Patients with suspected bacterial gastroenteritis (high fever, bloody diarrhea, severe symptoms) warrant empiric antibiotics (azithromycin) while awaiting stool culture. Antimotility agents are contraindicated in suspected bacterial diarrhea as they may prolong illness and increase complication risk.
+    </div>
+</div>
+
+<!-- QUESTION 88 (Family Medicine: Chronic Hepatitis B - HCC Surveillance) -->
+<div class="mcq-card" data-id="88" data-correct="2">
+    <div class="q-num"><i class="fas fa-question-circle" style="color:#1ecbe1;"></i> Q88</div>
+    <div class="question-text">A 55-year-old Asian male with chronic hepatitis B and cirrhosis (Child-Pugh class A) is being followed in a family medicine clinic. Which of the following is the most appropriate surveillance strategy for hepatocellular carcinoma?</div>
+    <div class="options">
+        <div class="option" data-opt="0">A. Annual liver biopsy</div>
+        <div class="option" data-opt="1">B. Serum alpha-fetoprotein alone every 6 months</div>
+        <div class="option" data-opt="2">C. Abdominal ultrasound every 6 months with or without alpha-fetoprotein</div>
+        <div class="option" data-opt="3">D. CT scan of the abdomen annually</div>
+        <div class="option" data-opt="4">E. No surveillance needed; HCC is not a concern in cirrhosis</div>
+    </div>
+    <div class="explanation-box">
+        <div class="exp-title"><i class="fas fa-lightbulb"></i> Explanation</div>
+        Patients with cirrhosis (any etiology) should undergo HCC surveillance with abdominal ultrasound every 6 months. AFP may be added but has lower sensitivity and specificity. CT or MRI is not used for routine surveillance due to radiation exposure and cost but is used for diagnostic confirmation.
+    </div>
+</div>
+
+<!-- QUESTION 89 (Family Medicine: Enteric Fever - Diagnosis) -->
+<div class="mcq-card" data-id="89" data-correct="1">
+    <div class="q-num"><i class="fas fa-question-circle" style="color:#1ecbe1;"></i> Q89</div>
+    <div class="question-text">A 28-year-old patient presents with 10 days of fever, headache, and relative bradycardia. The patient recently returned from travel to India. The patient has a rose spot rash on the abdomen. Which of the following is the most appropriate diagnostic test for suspected enteric fever (typhoid)?</div>
+    <div class="options">
+        <div class="option" data-opt="0">A. Complete blood count</div>
+        <div class="option" data-opt="1">B. Blood culture (sensitivity highest in first week)</div>
+        <div class="option" data-opt="2">C. Stool culture</div>
+        <div class="option" data-opt="3">D. Widal test (limited specificity)</div>
+        <div class="option" data-opt="4">E. Urine culture</div>
+    </div>
+    <div class="explanation-box">
+        <div class="exp-title"><i class="fas fa-lightbulb"></i> Explanation</div>
+        Blood culture is the gold standard for diagnosing enteric fever, with highest sensitivity during the first week of illness (80-90 percent). Stool culture becomes positive later. Widal test has limited specificity and is not recommended. Bone marrow culture is the most sensitive but invasive.
+    </div>
+</div>
+
+<!-- QUESTION 90 (Family Medicine: Hepatitis A - Post-Exposure Prophylaxis Guidelines) -->
+<div class="mcq-card" data-id="90" data-correct="3">
+    <div class="q-num"><i class="fas fa-question-circle" style="color:#1ecbe1;"></i> Q90</div>
+    <div class="question-text">A 35-year-old otherwise healthy patient is exposed to hepatitis A through an infected roommate. The exposure occurred 10 days ago. The patient has no previous hepatitis A vaccination. Which of the following is the most appropriate post-exposure prophylaxis?</div>
+    <div class="options">
+        <div class="option" data-opt="0">A. No prophylaxis needed; immunity develops naturally</div>
+        <div class="option" data-opt="1">B. Immune globulin only</div>
+        <div class="option" data-opt="2">C. Hepatitis A vaccine only</div>
+        <div class="option" data-opt="3">D. Hepatitis A vaccine (preferred) or immune globulin within 14 days of exposure</div>
+        <div class="option" data-opt="4">E. Both vaccine and immune globulin for all exposures</div>
+    </div>
+    <div class="explanation-box">
+        <div class="exp-title"><i class="fas fa-lightbulb"></i> Explanation</div>
+        For healthy individuals aged 12 months to 40 years, hepatitis A vaccine is preferred for post-exposure prophylaxis within 14 days of exposure. Immune globulin is used for those over 40 years, infants under 12 months, or immunocompromised patients. Both are effective within 14 days.
+    </div>
+</div>
+
+<!-- QUESTION 91 (PRIME/Med Ed: Social Accountability - Definition) -->
+<div class="mcq-card" data-id="91" data-correct="2">
+    <div class="q-num"><i class="fas fa-question-circle" style="color:#1ecbe1;"></i> Q91</div>
+    <div class="question-text">A medical school is revising its curriculum to better address community health needs. The dean introduces the concept of social accountability in medical education. Which of the following best defines social accountability of a medical school?</div>
+    <div class="options">
+        <div class="option" data-opt="0">A. The obligation to publish research findings in peer-reviewed journals</div>
+        <div class="option" data-opt="1">B. The responsibility to produce graduates who pass licensing examinations</div>
+        <div class="option" data-opt="2">C. The obligation to direct education, research, and service activities toward addressing the priority health concerns of the community, region, and nation</div>
+        <div class="option" data-opt="3">D. The requirement to provide free medical care to underserved populations</div>
+        <div class="option" data-opt="4">E. The duty to maintain accreditation standards set by regulatory bodies</div>
+    </div>
+    <div class="explanation-box">
+        <div class="exp-title"><i class="fas fa-lightbulb"></i> Explanation</div>
+        Social accountability in medical education, as defined by the WHO, is the obligation to direct education, research, and service activities toward addressing the priority health concerns of the community, region, and nation. It goes beyond traditional quality assurance to include responsiveness to societal needs.
+    </div>
+</div>
+
+<!-- QUESTION 92 (PRIME/Med Ed: Social Accountability - Key Principles) -->
+<div class="mcq-card" data-id="92" data-correct="0">
+    <div class="q-num"><i class="fas fa-question-circle" style="color:#1ecbe1;"></i> Q92</div>
+    <div class="question-text">A medical educator is designing a community-based education program. Which of the following is a core principle of social accountability in health professions education?</div>
+    <div class="options">
+        <div class="option" data-opt="0">A. Partnership and collaboration between the medical school and the communities it serves</div>
+        <div class="option" data-opt="1">B. Exclusive focus on biomedical research without community input</div>
+        <div class="option" data-opt="2">C. Prioritizing specialized tertiary care over primary care</div>
+        <div class="option" data-opt="3">D. Standardizing curricula across all medical schools regardless of local needs</div>
+        <div class="option" data-opt="4">E. Limiting student exposure to rural or underserved areas</div>
+    </div>
+    <div class="explanation-box">
+        <div class="exp-title"><i class="fas fa-lightbulb"></i> Explanation</div>
+        Social accountability requires partnership and collaboration between medical schools and the communities they serve. This includes engaging stakeholders in curriculum development, identifying priority health needs, and evaluating the impact of graduates on community health outcomes.
+    </div>
+</div>
+
+<!-- QUESTION 93 (PRIME/Med Ed: Social Accountability - Evaluation Frameworks) -->
+<div class="mcq-card" data-id="93" data-correct="4">
+    <div class="q-num"><i class="fas fa-question-circle" style="color:#1ecbe1;"></i> Q93</div>
+    <div class="question-text">A medical school is implementing a social accountability framework. Which of the following is considered a key outcome measure for evaluating a medical school's social accountability?</div>
+    <div class="options">
+        <div class="option" data-opt="0">A. Number of research publications per faculty member</div>
+        <div class="option" data-opt="1">B. Student scores on national licensing examinations</div>
+        <div class="option" data-opt="2">C. Accreditation status of the medical school</div>
+        <div class="option" data-opt="3">D. Size of the medical school endowment</div>
+        <div class="option" data-opt="4">E. Graduates' practice location in underserved areas and alignment with community health priorities</div>
+    </div>
+    <div class="explanation-box">
+        <div class="exp-title"><i class="fas fa-lightbulb"></i> Explanation</div>
+        Key outcome measures for social accountability include the proportion of graduates practicing in underserved areas, alignment of graduate competencies with community health needs, impact on population health indicators, and responsiveness to changing community priorities.
+    </div>
+</div>
+
+<!-- QUESTION 94 (PRIME/Med Ed: Social Accountability - Community Engagement) -->
+<div class="mcq-card" data-id="94" data-correct="1">
+    <div class="q-num"><i class="fas fa-question-circle" style="color:#1ecbe1;"></i> Q94</div>
+    <div class="question-text">A medical school is developing a new primary care rotation in a rural community. Which of the following approaches best demonstrates social accountability in this initiative?</div>
+    <div class="options">
+        <div class="option" data-opt="0">A. Sending students to the community without prior needs assessment</div>
+        <div class="option" data-opt="1">B. Involving community members and local healthcare providers in designing the rotation to address locally identified health priorities</div>
+        <div class="option" data-opt="2">C. Focusing exclusively on clinical skills without community health education</div>
+        <div class="option" data-opt="3">D. Requiring students to complete research projects unrelated to local needs</div>
+        <div class="option" data-opt="4">E. Limiting the rotation to urban tertiary care centers</div>
+    </div>
+    <div class="explanation-box">
+        <div class="exp-title"><i class="fas fa-lightbulb"></i> Explanation</div>
+        Socially accountable community engagement requires meaningful partnership with community stakeholders to identify priorities and co-design educational interventions. This ensures that the training addresses actual community needs and that graduates are prepared to serve the population effectively.
+    </div>
+</div>
+
+<!-- QUESTION 95 (PRIME/Med Ed: Social Accountability - Global vs Local) -->
+<div class="mcq-card" data-id="95" data-correct="2">
+    <div class="q-num"><i class="fas fa-question-circle" style="color:#1ecbe1;"></i> Q95</div>
+    <div class="question-text">A medical educator is explaining the concept of social accountability to students. Which of the following statements best distinguishes social accountability from traditional medical education quality assurance?</div>
+    <div class="options">
+        <div class="option" data-opt="0">A. Social accountability focuses only on clinical skills training</div>
+        <div class="option" data-opt="1">B. Traditional quality assurance ignores educational outcomes</div>
+        <div class="option" data-opt="2">C. Social accountability requires responsiveness to community health needs; traditional QA focuses on process and structure standards</div>
+        <div class="option" data-opt="3">D. Social accountability only applies to research institutions</div>
+        <div class="option" data-opt="4">E. Traditional quality assurance measures are irrelevant to social accountability</div>
+    </div>
+    <div class="explanation-box">
+        <div class="exp-title"><i class="fas fa-lightbulb"></i> Explanation</div>
+        Traditional quality assurance focuses on educational processes, structures, and outputs (curriculum, facilities, exam scores). Social accountability adds the dimension of impact on community health and responsiveness to societal needs, asking whether graduates address priority health concerns.
+    </div>
+</div>
+
+<!-- QUESTION 96 (PRIME/Med Ed: Social Accountability - Examples) -->
+<div class="mcq-card" data-id="96" data-correct="0">
+    <div class="q-num"><i class="fas fa-question-circle" style="color:#1ecbe1;"></i> Q96</div>
+    <div class="question-text">Which of the following is an example of a socially accountable medical education initiative?</div>
+    <div class="options">
+        <div class="option" data-opt="0">A. A medical school that prioritizes admission of students from rural backgrounds and trains them in community-based settings to address rural physician shortages</div>
+        <div class="option" data-opt="1">B. A medical school that focuses exclusively on cutting-edge research in molecular biology</div>
+        <div class="option" data-opt="2">C. A medical school that admits students solely based on standardized test scores</div>
+        <div class="option" data-opt="3">D. A medical school that requires all students to complete a thesis in basic science</div>
+        <div class="option" data-opt="4">E. A medical school that offers no community-based learning experiences</div>
+    </div>
+    <div class="explanation-box">
+        <div class="exp-title"><i class="fas fa-lightbulb"></i> Explanation</div>
+        Socially accountable initiatives include preferential admission of students from underserved areas, community-based education, curriculum focused on priority health needs, and tracking graduate outcomes in relation to community health indicators. The goal is to produce a workforce that meets population health needs.
+    </div>
+</div>
+
+<!-- QUESTION 97 (PRIME/Med Ed: Social Accountability - Challenges) -->
+<div class="mcq-card" data-id="97" data-correct="3">
+    <div class="q-num"><i class="fas fa-question-circle" style="color:#1ecbe1;"></i> Q97</div>
+    <div class="question-text">A medical school is attempting to implement a socially accountable curriculum. Which of the following is a common challenge faced by medical schools pursuing social accountability?</div>
+    <div class="options">
+        <div class="option" data-opt="0">A. Lack of accreditation standards for traditional medical education</div>
+        <div class="option" data-opt="1">B. Abundance of funding for community-based education programs</div>
+        <div class="option" data-opt="2">C. Resistance from community members to engage with medical schools</div>
+        <div class="option" data-opt="3">D. Balancing social accountability goals with traditional academic expectations and accreditation requirements</div>
+        <div class="option" data-opt="4">E. Lack of interest from students in serving underserved populations</div>
+    </div>
+    <div class="explanation-box">
+        <div class="exp-title"><i class="fas fa-lightbulb"></i> Explanation</div>
+        Common challenges include balancing social accountability with traditional academic priorities, limited funding for community-based programs, difficulty measuring social accountability outcomes, resistance to curriculum change, and ensuring that community engagement is authentic and reciprocal rather than extractive.
+    </div>
+</div>
+
+<!-- QUESTION 98 (PRIME/Med Ed: Social Accountability - THEnet Framework) -->
+<div class="mcq-card" data-id="98" data-correct="1">
+    <div class="q-num"><i class="fas fa-question-circle" style="color:#1ecbe1;"></i> Q98</div>
+    <div class="question-text">The Training for Health Equity Network (THEnet) has developed a framework for evaluating social accountability in medical schools. Which of the following is a core domain of the THEnet evaluation framework?</div>
+    <div class="options">
+        <div class="option" data-opt="0">A. Number of Nobel laureates produced</div>
+        <div class="option" data-opt="1">B. Responsiveness to community health needs and health equity outcomes</div>
+        <div class="option" data-opt="2">C. Library size and resources</div>
+        <div class="option" data-opt="3">D. Student-to-faculty ratio</div>
+        <div class="option" data-opt="4">E. Average class size</div>
+    </div>
+    <div class="explanation-box">
+        <div class="exp-title"><i class="fas fa-lightbulb"></i> Explanation</div>
+        THEnet framework includes domains such as health outcomes, health equity, responsiveness to community needs, and graduate outcomes (including practice location and competencies aligned with priority health needs). It shifts focus from traditional process measures to impact on population health.
+    </div>
+</div>
+
+<!-- QUESTION 99 (PRIME/Med Ed: Social Accountability - WHO Definition) -->
+<div class="mcq-card" data-id="99" data-correct="4">
+    <div class="q-num"><i class="fas fa-question-circle" style="color:#1ecbe1;"></i> Q99</div>
+    <div class="question-text">According to the World Health Organization (WHO), which of the following is a key action for a socially accountable medical school?</div>
+    <div class="options">
+        <div class="option" data-opt="0">A. Limiting enrollment to students from urban areas</div>
+        <div class="option" data-opt="1">B. Focusing solely on tertiary care training</div>
+        <div class="option" data-opt="2">C. Prioritizing research over community service</div>
+        <div class="option" data-opt="3">D. Maintaining independence from community input</div>
+        <div class="option" data-opt="4">E. Engaging in strategic planning that includes stakeholders from the community and health system to identify priority health needs</div>
+    </div>
+    <div class="explanation-box">
+        <div class="exp-title"><i class="fas fa-lightbulb"></i> Explanation</div>
+        The WHO defines social accountability as the obligation to direct education, research, and service toward addressing priority health concerns. Key actions include community engagement in strategic planning, needs assessment, curriculum development, and evaluation of graduate outcomes.
+    </div>
+</div>
+
+<!-- QUESTION 100 (PRIME/Med Ed: Social Accountability - Differentiating Social Issues) -->
+<div class="mcq-card" data-id="100" data-correct="2">
+    <div class="q-num"><i class="fas fa-question-circle" style="color:#1ecbe1;"></i> Q100</div>
+    <div class="question-text">A medical educator is teaching students about social accountability. Which of the following best differentiates between different social accountability issues in medical education?</div>
+    <div class="options">
+        <div class="option" data-opt="0">A. All social accountability issues are identical across all communities</div>
+        <div class="option" data-opt="1">B. Social accountability issues only relate to financial management of the medical school</div>
+        <div class="option" data-opt="2">C. Priority health issues vary by community (e.g., infectious diseases in one region, non-communicable diseases in another); social accountability requires responsiveness to local context</div>
+        <div class="option" data-opt="3">D. Social accountability issues are determined solely by government regulations</div>
+        <div class="option" data-opt="4">E. Only international health issues count for social accountability</div>
+    </div>
+    <div class="explanation-box">
+        <div class="exp-title"><i class="fas fa-lightbulb"></i> Explanation</div>
+        Social accountability requires medical schools to be responsive to the specific health needs of the communities they serve, which vary by geographic region, population demographics, and local health system context. A one-size-fits-all approach does not fulfill social accountability.
+    </div>
+</div>	
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+    </div>
+</div>
+
+<footer class="main-footer">
+    <div class="footer-content">
+        <i class=""></i>© MedPrep · All Rights Reserved.
+    </div>
+</footer>
+
+<script>
+    // =========================================================================
+    // PEDIATRICS & FAMILY MEDICINE MCQ BANK - EMPTY TEMPLATE
+    // Total: 100 questions (Add your questions in the HTML divs above)
+    // 
+    // Each question div must follow this structure:
+    // <div class="mcq-card" data-id="1" data-correct="0">
+    //     <div class="q-num"><i class="fas fa-question-circle" style="color:#1ecbe1;"></i> Q1</div>
+    //     <div class="question-text">Your question text here? (4-5 sentences)</div>
+    //     <div class="options">
+    //         <div class="option" data-opt="0">A. Option 1</div>
+    //         <div class="option" data-opt="1">B. Option 2</div>
+    //         <div class="option" data-opt="2">C. Option 3</div>
+    //         <div class="option" data-opt="3">D. Option 4</div>
+    //         <div class="option" data-opt="4">E. Option 5</div>
+    //     </div>
+    //     <div class="explanation-box">
+    //         <div class="exp-title"><i class="fas fa-lightbulb"></i> Explanation</div>
+    //         Your explanation text here (2-3 sentences).
+    //     </div>
+    // </div>
+    // =========================================================================
+
+    // =========================================================================
+    // RENDERING ENGINE - DO NOT EDIT BELOW THIS LINE
+    // =========================================================================
+
+    let userAnswers = [];
+    let submitted = false;
+    let totalQuestions = 0;
+
+    function initializeFromHTML() {
+        const cards = document.querySelectorAll('#mcqContent .mcq-card');
+        totalQuestions = cards.length;
+        
+        if (totalQuestions === 0) {
+            document.getElementById('progressText').innerHTML = `0/0 Answered`;
+            document.getElementById('progressFill').style.width = '0%';
+            return;
+        }
+        
+        userAnswers = new Array(totalQuestions).fill(null);
+        
+        cards.forEach((card, idx) => {
+            if (!card.dataset.id) {
+                card.dataset.id = idx + 1;
+            }
+            
+            const options = card.querySelectorAll('.option');
+            options.forEach(opt => {
+                opt.addEventListener('click', (e) => {
+                    if (submitted) return;
+                    const parentCard = opt.closest('.mcq-card');
+                    const cardIdx = Array.from(parentCard.parentElement.children).indexOf(parentCard);
+                    const optValue = parseInt(opt.dataset.opt);
+                    
+                    parentCard.querySelectorAll('.option').forEach(o => {
+                        o.classList.remove('selected');
+                    });
+                    
+                    opt.classList.add('selected');
+                    userAnswers[cardIdx] = optValue;
+                    updateProgress();
+                });
+            });
+        });
+        
+        updateProgress();
+    }
+    
+    function updateProgress() {
+        const answered = userAnswers.filter(a => a !== null).length;
+        const percentage = totalQuestions ? (answered / totalQuestions) * 100 : 0;
+        document.getElementById('progressText').innerHTML = `${answered}/${totalQuestions} Answered`;
+        document.getElementById('progressFill').style.width = percentage + '%';
+    }
+    
+    function renderScorePanel(correctCount = null) {
+        const container = document.getElementById('scorePanelContainer');
+        if (!submitted) {
+            container.classList.add('hidden-panel');
+            container.innerHTML = '';
+        } else {
+            const score = correctCount !== null ? correctCount : 0;
+            container.classList.remove('hidden-panel');
+            container.innerHTML = `
+                <div class="score-title"><i class="fas fa-chart-simple"></i> Score</div>
+                <div class="score-value">${score}/${totalQuestions}</div>
+            `;
+        }
+    }
+    
+    function submitMCQs() {
+        if (submitted) return;
+        submitted = true;
+        
+        let correctCount = 0;
+        const cards = document.querySelectorAll('#mcqContent .mcq-card');
+        
+        cards.forEach((card, idx) => {
+            const correctAnswer = parseInt(card.dataset.correct);
+            const selectedAnswer = userAnswers[idx];
+            
+            if (selectedAnswer === null) {
+                card.classList.add('unanswered-ans');
+            } else if (selectedAnswer === correctAnswer) {
+                card.classList.add('correct-ans');
+                correctCount++;
+            } else {
+                card.classList.add('wrong-ans');
+            }
+            
+            const options = card.querySelectorAll('.option');
+            options.forEach((opt, optIdx) => {
+                if (optIdx === correctAnswer) {
+                    opt.classList.add('correct-option');
+                } else if (selectedAnswer === optIdx && selectedAnswer !== correctAnswer) {
+                    opt.classList.add('wrong-option');
+                }
+                opt.style.cursor = 'default';
+            });
+            
+            const explanation = card.querySelector('.explanation-box');
+            if (explanation) {
+                explanation.classList.add('show');
+            }
+        });
+        
+        renderScorePanel(correctCount);
+        updateProgress();
+        
+        const submitBtn = document.getElementById('submitBtn');
+        if (submitBtn) {
+            submitBtn.innerHTML = '<i class=""></i>Submitted';
+            submitBtn.classList.add('disabled-btn');
+            submitBtn.disabled = true;
+        }
+        
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+    
+    function addSubmitButton() {
+        const mcqContainer = document.getElementById('mcqContent');
+        const submitWrapper = document.createElement('div');
+        submitWrapper.className = 'submit-wrapper';
+        submitWrapper.innerHTML = '<button id="submitBtn" class="primary-btn"><i class=""></i>Submit</button>';
+        mcqContainer.appendChild(submitWrapper);
+        
+        const submitBtn = document.getElementById('submitBtn');
+        if (submitBtn) {
+            submitBtn.onclick = submitMCQs;
+        }
+    }
+    
+    window.onload = function() {
+        initializeFromHTML();
+        addSubmitButton();
+        renderScorePanel();
+    };
+</script>
+</body>
+</html>
